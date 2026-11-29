@@ -49,7 +49,10 @@ FACULTY.forEach(f => { f.grp = GROUP_OF[f.name]; f.grpName = (GROUPS.find(g => g
 
 // 사진: 전부 Unsplash 무료 라이선스 사진(상업적 이용 가능 · 출처 표기 불필요). 강석경 교수 카드만 연구실 홈페이지 사진.
 // U(id, 너비, 높이, [초점x, 초점y]) — 화면에 쓰이는 크기만큼만 받아서 가볍게.
-const U = (id, w = 1600, h = 0, fp) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? '&h=' + h : ''}${fp ? `&crop=focalpoint&fp-x=${fp[0]}&fp-y=${fp[1]}${fp[2] ? '&fp-z=' + fp[2] : ''}` : ''}&q=72`;
+// 휴대폰(640px 이하)에서는 사진을 작게 받음: 1600→960, 1100→660, 680×840→520×642 (데이터·디코딩 부담을 줄여 버벅임 방지)
+const IMG_SMALL = typeof matchMedia === 'function' && matchMedia('(max-width: 640px)').matches;
+const U = (id, w = 1600, h = 0, fp) => { if (IMG_SMALL) { const k = Math.min(1, Math.max(520, w * 0.6) / w); w = Math.round(w * k); h = Math.round(h * k); }
+  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? '&h=' + h : ''}${fp ? `&crop=focalpoint&fp-x=${fp[0]}&fp-y=${fp[1]}${fp[2] ? '&fp-z=' + fp[2] : ''}` : ''}&q=72`; };
 const SZ = (u, w) => u && u.includes('images.unsplash.com') ? u.replace(/([?&])w=\d+/, `$1w=${w}`) : u;
 const PIC = {
   robots:     '1647427060118-4911c9821b82',   // 산업용 로봇이 늘어선 자동화 공장

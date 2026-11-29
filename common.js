@@ -63,7 +63,7 @@ function renderHeader(active) {
   <header class="gnb">
     <div class="wrap bar">
       <a class="logo" href="index.html" aria-label="한양대학교 기계공학과 홈">
-        <img class="emb" src="img/hanyang-emblem.svg" alt="">
+        <img class="emb" src="img/hanyang-emblem.webp" alt="" width="48" height="49">
         <b class="uni">한양대학교</b><span class="sep"></span><b>기계공학과</b>
       </a>
       <ul class="menu"><li class="m-utl">
@@ -77,7 +77,7 @@ function renderHeader(active) {
         <a href="https://hy-mooc.hanyang.ac.kr/hy-mooc" target="_blank" rel="noopener">HY-ON</a>
         <a class="lang" href="#" onclick="toggleLang(event)" data-keep>${LANG === 'en' ? 'KO' : 'EN'}</a>
       </div>
-      <button class="burger" aria-label="메뉴" onclick="document.body.classList.toggle('open')">☰</button>
+      <button class="burger" aria-label="메뉴" onclick="window.MENU_OPEN = document.body.classList.toggle('open')">☰</button>
     </div>
   </header>`;
   const items = document.querySelectorAll('.menu > li:not(.m-utl)');
@@ -95,7 +95,7 @@ function renderHeader(active) {
   const narrow = matchMedia('(max-width: 900px)');
   document.querySelector('.menu').addEventListener('mouseenter', () => { if (narrow.matches) return; gnb.classList.add('mega'); window.MENU_OPEN = true; });
   narrow.addEventListener('change', () => { gnb.classList.remove('mega'); document.body.classList.remove('open'); closeAll(); });
-  document.querySelectorAll('.menu .drop a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('open')));
+  document.querySelectorAll('.menu .drop a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('open'); window.MENU_OPEN = false; }));
   gnb.addEventListener('mouseleave', () => { gnb.classList.remove('mega'); window.MENU_OPEN = false; });
   document.addEventListener('click', () => closeAll());
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });

@@ -3290,3 +3290,4 @@ html[lang="en"] .pf-name b { white-space: normal; }
 .cl-dl dd .cl-three img { display: block; width: 100%; max-width: none; margin-top: 0; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
 .cl-dl dd .cl-three img:nth-child(3) { object-position: 40% 50%; }
 @media (max-width: 640px) { .cl-three { grid-template-columns: 1fr 1fr; } .cl-dl dd .cl-three img:first-child { grid-column: 1 / -1; } }
+.b-en.idx-en { margin: 10px 0 0; font-size: 13.5px; }

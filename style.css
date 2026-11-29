@@ -3291,3 +3291,11 @@ html[lang="en"] .pf-name b { white-space: normal; }
 .cl-dl dd .cl-three img:nth-child(3) { object-position: 40% 50%; }
 @media (max-width: 640px) { .cl-three { grid-template-columns: 1fr 1fr; } .cl-dl dd .cl-three img:first-child { grid-column: 1 / -1; } }
 .b-en.idx-en { margin: 10px 0 0; font-size: 13.5px; }
+/* v243 교수 카드: 카드 전체를 누르면 연구실 홈페이지로, 화살표는 오른쪽 위 모서리 (배경 채움 없음) */
+.pf { position: relative; }
+.pf.has-lab { cursor: pointer; }
+.pf.has-lab:hover { border-color: var(--primary); }
+.pf-go { position: absolute; top: 14px; right: 14px; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 6px; background: none; color: var(--ink-3); font-size: 14px; font-weight: 700; line-height: 1; transition: color .2s, border-color .2s, transform .2s; }
+.pf.has-lab:hover .pf-go { color: var(--primary); border-color: var(--primary); transform: translate(1px, -1px); }
+.pf.has-lab .pf-name { padding-right: 36px; }
+@media (max-width: 640px) { .pf-go { top: 10px; right: 10px; width: 28px; height: 28px; } }

@@ -3299,3 +3299,5 @@ html[lang="en"] .pf-name b { white-space: normal; }
 .pf.has-lab:hover .pf-go { color: var(--primary); border-color: var(--primary); transform: translate(1px, -1px); }
 .pf.has-lab .pf-name { padding-right: 36px; }
 @media (max-width: 640px) { .pf-go { top: 10px; right: 10px; width: 28px; height: 28px; } }
+/* 연구실 둘러보기 카드: 지도교수·위치 라벨 가운데 정렬 */
+#labs .lab-info dt { text-align: center; }

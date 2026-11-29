@@ -532,3 +532,4 @@ Object.assign(EN, {
   "차량의 개념 설계부터 해석, 정밀 제작, 실차 주행 검증까지 전 과정을 학회원들이 주도적으로 수행하며, 매년 한국자동차공학회(KSAE) 주관 대학생 자작자동차대회(FSK)에 출전하여 우수한 성적을 거두고 있습니다.": "Members lead the entire process themselves, from concept design and analysis to precision fabrication and on-track validation, and the team competes every year in the Formula Student Korea (FSK) competition hosted by the Korean Society of Automotive Engineers (KSAE), earning strong results.",
   "2012년부터 2025년까지 C-Formula(내연기관) 부문에서 탄탄한 엔지니어링 노하우를 축적해 왔으며, 급변하는 모빌리티 패러다임에 발맞춰 E-Formula(전기 포뮬러) 및 자율주행 모빌리티 분야로 영역을 확장하며 새로운 기술 혁신을 이어가고 있습니다.": "From 2012 to 2025 the team built solid engineering know-how in the C-Formula (combustion engine) class, and in step with the shifting mobility paradigm it is now expanding into E-Formula (electric formula) and autonomous mobility, continuing to innovate.",
 });
+Object.assign(EN, { '학생회실': 'Student Council Room', '제1공학관 123호': 'Engineering Building 1, Room 123' });

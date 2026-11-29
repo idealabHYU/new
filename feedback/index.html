@@ -395,7 +395,7 @@ function drawPicked() {
   const ul = $('picked'); ul.textContent = '';
   picked.forEach((p, i) => {
     const li = el('li');
-    if (p.url) { const im = document.createElement('img'); im.src = p.url; im.alt = ''; li.append(im); }
+    if (p.url) { const im = document.createElement('img'); im.decoding = 'async'; im.src = p.url; im.alt = ''; li.append(im); }   // 큰 사진도 화면을 멈추지 않고 풀기
     const x = el('button', '', '×'); x.setAttribute('aria-label', '첨부 취소'); x.onclick = () => { if (p.url) URL.revokeObjectURL(p.url); picked.splice(i, 1); drawPicked(); };
     li.append(el('span', '', p.f.name), el('i', '', fmt(p.f.size)), x); ul.append(li);
   });

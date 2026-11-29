@@ -518,3 +518,17 @@ if (LANG === 'en') addEventListener('DOMContentLoaded', () => {
   const tools = document.querySelector('main .tools');
   if (tools && document.querySelector('.btable')) { const p = document.createElement('p'); p.className = 'b-en'; p.setAttribute('data-keep', ''); p.textContent = 'Post titles are shown in the original Korean.'; tools.after(p); }
 });
+
+// v237 학생회 소개 (제46대)
+Object.assign(EN, {
+  '제46대 기계공학과 학생회': 'The 46th ME Student Council',
+  '정밀한 소통과 책임 있는 실천으로 함께 나아가는 한양대학교 ERICA 제46대 기계공학과 학생회입니다.': 'We are the 46th Student Council of the Department of Mechanical Engineering at Hanyang University ERICA, moving forward together through precise communication and responsible action.',
+  "기계공학과의 학생회는 학우들의 의견을 수렴하고 대변하며, 학업·진로·복지·공동체 행사를 주관하는 공식 학과 자치 기구입니다. 제46대 학생회는 기계공학이 지닌 정확성과 유기적 연결의 가치를 바탕으로, 투명한 운영과 성실한 소통을 통해 학우들이 학업과 대학 생활에 온전히 집중할 수 있는 기반을 마련하고자 합니다. 나아가 교수진과 학우, 학과 공동체를 잇는 가교로서 기계공학과의 발전과 품격을 이어가겠습니다.": "The Student Council is the department's official student self-governing body. It gathers and represents students' voices and organizes academic, career, welfare and community events. Grounded in the precision and interconnection that define mechanical engineering, the 46th Council aims to build a foundation through transparent operation and sincere communication so that students can focus fully on their studies and campus life. As a bridge between the faculty, students and the department community, we will carry forward the growth and standing of the Department of Mechanical Engineering.",
+});
+// v237 BAQU4 소개
+Object.assign(EN, {
+  'BAQU4 (바쿠넷)': 'BAQU4',
+  "한양대학교 ERICA 자작자동차 학회 ‘baqu4(바쿠넷)’는 ‘근거를 남기는 엔지니어링’이라는 철학 아래, 자동차 공학에 열정을 품은 학부생들이 모여 함께 연구하고 성장하는 학술 단체입니다.": "Baqu4 is Hanyang University ERICA's student formula (self-built race car) society, where undergraduates passionate about automotive engineering research and grow together under the philosophy of “engineering that leaves evidence.”",
+  "차량의 개념 설계부터 해석, 정밀 제작, 실차 주행 검증까지 전 과정을 학회원들이 주도적으로 수행하며, 매년 한국자동차공학회(KSAE) 주관 대학생 자작자동차대회(FSK)에 출전하여 우수한 성적을 거두고 있습니다.": "Members lead the entire process themselves, from concept design and analysis to precision fabrication and on-track validation, and the team competes every year in the Formula Student Korea (FSK) competition hosted by the Korean Society of Automotive Engineers (KSAE), earning strong results.",
+  "2012년부터 2025년까지 C-Formula(내연기관) 부문에서 탄탄한 엔지니어링 노하우를 축적해 왔으며, 급변하는 모빌리티 패러다임에 발맞춰 E-Formula(전기 포뮬러) 및 자율주행 모빌리티 분야로 영역을 확장하며 새로운 기술 혁신을 이어가고 있습니다.": "From 2012 to 2025 the team built solid engineering know-how in the C-Formula (combustion engine) class, and in step with the shifting mobility paradigm it is now expanding into E-Formula (electric formula) and autonomous mobility, continuing to innovate.",
+});

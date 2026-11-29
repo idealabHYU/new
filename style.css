@@ -3273,3 +3273,7 @@ html[lang="en"] .pf-name b { white-space: normal; }
   body.open .gnb { position: fixed; top: 0; left: 0; right: 0; z-index: 61; background: #fff; }
   body.open .fab { display: none; }
 }
+/* 학생활동 사진 2장 (가로 사진 두 장 나란히, 휴대폰은 위아래) */
+.cl-duo2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 760px; margin-top: 16px; }
+.cl-dl dd .cl-duo2 img { display: block; width: 100%; max-width: none; margin-top: 0; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+@media (max-width: 640px) { .cl-duo2 { grid-template-columns: 1fr; } }

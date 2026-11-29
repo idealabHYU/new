@@ -521,9 +521,9 @@ if (LANG === 'en') addEventListener('DOMContentLoaded', () => {
 
 // v237 학생회 소개 (제46대)
 Object.assign(EN, {
-  '제46대 기계공학과 학생회': 'The 46th ME Student Council',
-  '정밀한 소통과 책임 있는 실천으로 함께 나아가는 한양대학교 ERICA 제46대 기계공학과 학생회입니다.': 'We are the 46th Student Council of the Department of Mechanical Engineering at Hanyang University ERICA, moving forward together through precise communication and responsible action.',
-  "기계공학과의 학생회는 학우들의 의견을 수렴하고 대변하며, 학업·진로·복지·공동체 행사를 주관하는 공식 학과 자치 기구입니다. 제46대 학생회는 기계공학이 지닌 정확성과 유기적 연결의 가치를 바탕으로, 투명한 운영과 성실한 소통을 통해 학우들이 학업과 대학 생활에 온전히 집중할 수 있는 기반을 마련하고자 합니다. 나아가 교수진과 학우, 학과 공동체를 잇는 가교로서 기계공학과의 발전과 품격을 이어가겠습니다.": "The Student Council is the department's official student self-governing body. It gathers and represents students' voices and organizes academic, career, welfare and community events. Grounded in the precision and interconnection that define mechanical engineering, the 46th Council aims to build a foundation through transparent operation and sincere communication so that students can focus fully on their studies and campus life. As a bridge between the faculty, students and the department community, we will carry forward the growth and standing of the Department of Mechanical Engineering.",
+  
+  '정밀한 소통과 책임 있는 실천으로 함께 나아가는 한양대학교 ERICA 기계공학과 학생회입니다.': 'We are the Student Council of the Department of Mechanical Engineering at Hanyang University ERICA, moving forward together through precise communication and responsible action.',
+  "기계공학과의 학생회는 학우들의 의견을 수렴하고 대변하며, 학업·진로·복지·공동체 행사를 주관하는 공식 학과 자치 기구입니다. 학생회는 기계공학이 지닌 정확성과 유기적 연결의 가치를 바탕으로, 투명한 운영과 성실한 소통을 통해 학우들이 학업과 대학 생활에 온전히 집중할 수 있는 기반을 마련하고자 합니다. 나아가 교수진과 학우, 학과 공동체를 잇는 가교로서 기계공학과의 발전과 품격을 이어가겠습니다.": "The Student Council is the department's official student self-governing body. It gathers and represents students' voices and organizes academic, career, welfare and community events. Grounded in the precision and interconnection that define mechanical engineering, the Council aims to build a foundation through transparent operation and sincere communication so that students can focus fully on their studies and campus life. As a bridge between the faculty, students and the department community, we will carry forward the growth and standing of the Department of Mechanical Engineering.",
 });
 // v237 BAQU4 소개
 Object.assign(EN, {

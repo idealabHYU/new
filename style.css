@@ -3281,3 +3281,12 @@ html[lang="en"] .pf-name b { white-space: normal; }
 .cl-dl dd .cl-place { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 16px; }
 .cl-dl dd .cl-place b { display: inline-flex; align-items: center; margin: 0; padding: 5px 12px; border-radius: 6px; background: var(--primary); color: #fff; font-size: 14.5px; font-weight: 700; }
 .cl-dl dd .cl-place span { color: var(--ink); font-weight: 700; }
+/* 학생회실 라벨: 배경색 채우지 않고 글씨만 (구분선으로 나눔) */
+.cl-dl dd .cl-place b { padding: 0; border-radius: 0; background: none; color: var(--primary); font-size: 16px; font-weight: 800; }
+.cl-dl dd .cl-place b::after { content: ''; display: inline-block; width: 1px; height: 14px; margin-left: 14px; background: #C9D3DE; }
+.cl-dl dd .cl-place { gap: 14px; }
+/* 학생회 사진 3장: 같은 크기로 나란히, 휴대폰은 첫 장 크게 + 두 장 */
+.cl-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 900px; margin-top: 16px; }
+.cl-dl dd .cl-three img { display: block; width: 100%; max-width: none; margin-top: 0; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.cl-dl dd .cl-three img:nth-child(3) { object-position: 40% 50%; }
+@media (max-width: 640px) { .cl-three { grid-template-columns: 1fr 1fr; } .cl-dl dd .cl-three img:first-child { grid-column: 1 / -1; } }

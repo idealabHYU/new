@@ -3335,3 +3335,4 @@ html[lang="en"] .lnb-main .filters button b { white-space: normal; text-align: c
 .lnb .subtabs a[data-ext]::after { content: '\2197'; font-size: 14px; }
 /* 연구실 표: 두 글자 이름(류근)을 세 글자 이름과 같은 폭으로 양끝 맞춤 */
 .nm2 { display: inline-block; width: 2.6em; text-align: justify; text-align-last: justify; }
+.cl-table.labs td.nmc { text-align: center; }

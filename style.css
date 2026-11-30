@@ -3364,3 +3364,8 @@ html[lang="en"] .lnb-main .filters button b { white-space: normal; text-align: c
 /* 학과소개 제목 글이 사진 아래쪽에 붙어 너무 내려와 보임 → 사진 위쪽에 맞춤 */
 .ed-top { align-items: center; }
 .ed-top > div:has(> h2) { padding-top: 0; }
+/* v274 펼침 메뉴: 예전 규칙(li:nth-child(2))이 '학과장 인사말'에만 걸려 진하게 보이던 것 → 다른 항목과 같게 */
+@media (min-width: 901px) {
+  .gnb.mega .menu > li:nth-child(2) .drop li:nth-child(2) a:not(.hot):not(.hot2) { font-size: 16px; font-weight: 600; color: #3A4756; }
+  .gnb.mega .menu > li:nth-child(2) .drop li:nth-child(2) a:not(.hot):not(.hot2):hover { color: var(--primary); }
+}

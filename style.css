@@ -3563,3 +3563,10 @@ html[lang="en"] .cm-all button small i { white-space: normal; }
 }
 .cm-info .cm-all > div > button small { font-size: 14.5px; letter-spacing: -.3px; }
 .cm-info .cm-all > div > button small i:not(:last-child)::after { margin: 0 4px; }
+
+/* v300 진로: 분야 특화 진로는 진하게, 함께 이어지는 진로는 연한 회색으로 */
+.cm-info .cm-all > div > button small i { font-weight: 700; color: var(--ink); }
+.cm-info .cm-all > div > button small i.rel { font-weight: 500; color: #8C98A6; }
+.cm-job li.rel { font-weight: 600; color: #9AA6B3; }
+@media (min-width: 1200px) { .cm-info .cm-all > div > button small { font-size: 14px; letter-spacing: -.4px; } .cm-info .cm-all > div > button small i:not(:last-child)::after { margin: 0 3px; } }
+@media (min-width: 1200px) { .cm-info .cm-all > div > button { padding-left: 15px; padding-right: 15px; } .cm-info .cm-all > div > button b::after { right: 13px; } }

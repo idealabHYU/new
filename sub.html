@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=299">
+<link rel="stylesheet" href="style.css?v=302">
 </head>
 <body>
 <div id="header"></div>
@@ -19,8 +19,8 @@
 <main class="wrap pg" id="content"></main>
 <div id="footer"></div>
 
-<script src="data.js?v=299"></script>
-<script src="common.js?v=299"></script>
+<script src="data.js?v=302"></script>
+<script src="common.js?v=302"></script>
 <script>
 // 내용 출처: 현행 mech.hanyang.ac.kr (학과소개 -26-, 인사말 -27, 연혁 -29, 방문안내 -31, 교과과정 -19/-14, 학생회 -23, 장학 -32/-33, 사업단 -13, 리서치프로파일 -30)
 const q = new URLSearchParams(location.search);
@@ -168,17 +168,17 @@ const CMAP = [
 ];
 // 6대 분야별 추천 경로 (분야 이름·순서는 교수진 페이지의 GROUPS와 같음). 설계·생산 과목은 학과 교수님이 정해 주신 목록 그대로, 순서 = 듣는 순서
 const CTRK = {
-  solid: { one: '재료와 구조물의 강도 · 변형 · 파손을 해석하고 설계합니다.', job: '모빌리티 · 항공우주 · 로봇 · 반도체',
+  solid: { one: '재료와 구조물의 강도 · 변형 · 파손을 해석하고 설계합니다.', job: '항공우주 · 소재·부품', rel: '모빌리티 · 반도체',
     list: ['정역학', '고체역학', '기계재료설계', '고체역학응용설계', '기계설계', '기계제작공정', '응용유한요소해석', '설계방법론', '탄성학설계'] },
-  thermo: { one: '열역학과 열전달을 바탕으로 에너지 변환과 열관리 시스템을 다룹니다.', job: '에너지 · 이차전지 · 반도체 · 플랜트',
+  thermo: { one: '열역학과 열전달을 바탕으로 에너지 변환과 열관리 시스템을 다룹니다.', job: '에너지 · 이차전지 · 공조·냉동', rel: '반도체',
     list: ['열역학', '열역학응용설계', '수치계산', '열전달', '열시스템설계', '동력기계설계'] },
-  fluid: { one: '유동 현상을 해석하고 펌프 · 터빈 같은 유체기계를 설계합니다.', job: '항공우주 · 에너지 · 조선해양 · 플랜트',
+  fluid: { one: '유동 현상을 해석하고 펌프 · 터빈 같은 유체기계를 설계합니다.', job: '조선해양 · 플랜트', rel: '항공우주 · 에너지',
     list: ['유체역학', '유체역학응용설계', '수치계산', '열전달', '유체기계설계', '동력기계설계'] },
-  dyn: { one: '기계 시스템의 운동과 진동을 해석하고 제어기를 설계합니다.', job: '로봇 · 모빌리티 · 항공우주 · 국방',
+  dyn: { one: '기계 시스템의 운동과 진동을 해석하고 제어기를 설계합니다.', job: '로봇 · 모빌리티 · 국방', rel: '항공우주',
     list: ['정역학', '동역학', '기계계측공학', '계측시스템설계및응용', '기계진동학', '기계역학', '자동제어', '수송기계설계', '응용기계시스템설계'] },
-  design: { one: 'CAD와 설계 방법론으로 기계 시스템을 구상하고 구체화합니다.', job: '모빌리티 · 항공우주 · 로봇 · 국방',
+  design: { one: 'CAD와 설계 방법론으로 기계 시스템을 구상하고 구체화합니다.', job: '산업기계 · 정밀기기', rel: '모빌리티 · 로봇',
     list: ['CADD', '기계공학입문설계', '기계설계', '컴퓨터지원설계', '설계방법론'] },
-  prod: { one: '소재 선정부터 가공 · 공정 설계까지 제조 기술 전반을 다룹니다.', job: '반도체 · 이차전지 · 모빌리티 · 조선해양',
+  prod: { one: '소재 선정부터 가공 · 공정 설계까지 제조 기술 전반을 다룹니다.', job: '반도체 · 디스플레이 · 스마트팩토리', rel: '이차전지',
     list: ['기계재료설계', '기계공작실습', '기계가공과공정설계', '기계가공실습', '기계융합제조공정설계'] },
 };
 Object.keys(CTRK).forEach(k => CTRK[k].name = GROUPS.find(g => g.id === k).name);
@@ -186,7 +186,7 @@ Object.keys(CTRK).forEach(k => CTRK[k].name = GROUPS.find(g => g.id === k).name)
 const cmAll = () => { const jobs = [...new Set(Object.values(CTRK).flatMap(t => t.job.split(' · ')))];
   return `<div class="cm-head"><b>다양한 산업에 필요한 <em>6대 분야</em>를 체계적으로 배웁니다</b><p>고체 · 열 · 유체 · 동역학에 설계 · 생산까지, 1학년부터 4학년까지 단계별로 익힙니다.</p></div>
     <div class="cm-job"><span>이어지는 진로</span><ul>${jobs.map(x => `<li>${x}</li>`).join('')}</ul></div>
-    <div class="cm-all"><span>분야별 진로</span><div>${Object.entries(CTRK).map(([k, t]) => `<button type="button" data-trk="${k}"><b>${t.name}</b><small>${t.job.split(' · ').map(x => `<i>${x}</i>`).join('')}</small></button>`).join('')}</div></div>`; };
+    <div class="cm-all"><span>분야별 진로</span><div>${Object.entries(CTRK).map(([k, t]) => `<button type="button" data-trk="${k}"><b>${t.name}</b><small>${t.job.split(' · ').map(x => `<i>${x}</i>`).join('')}${t.rel.split(' · ').map(x => `<i class="rel">${x}</i>`).join('')}</small></button>`).join('')}</div></div>`; };
 const CTYPE = { b: '전공기초', c: '전공핵심', a: '전공심화' };
 // 긴 과목명은 원본 이미지처럼 뜻이 끊기는 자리에서 줄바꿈 (숫자 = 앞 줄 글자 수)
 const CBR = { '일반물리학실험1': 5, '기계공학입문설계': 4, '고체역학응용설계': 4, '열역학응용설계': 3, '유체역학응용설계': 4, '공학설계및응용': 4, '공학설계및응용2': 4, '컴퓨터지원설계': 3,
@@ -246,7 +246,7 @@ function setTrack(k) {
   m.classList.toggle('trk', !!T);
   m.querySelectorAll('.mc').forEach(c => c.classList.toggle('on', !!T && T.list.includes(c.dataset.n)));
   info.innerHTML = T ? `<div class="cm-head"><b>${T.name}</b><p>${T.one}</p></div>
-    <div class="cm-job"><span>이어지는 진로</span><ul>${T.job.split(' · ').map(x => `<li>${x}</li>`).join('')}</ul></div>
+    <div class="cm-job"><span>이어지는 진로</span><ul>${T.job.split(' · ').map(x => `<li>${x}</li>`).join('')}${T.rel.split(' · ').map(x => `<li class="rel">${x}</li>`).join('')}</ul></div>
     <div class="cm-path"><span>추천 과목</span><ol>${T.list.map(n => `<li>${n}</li>`).join('')}</ol></div>` : cmAll();
   requestAnimationFrame(drawArrows);
 }

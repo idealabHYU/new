@@ -3408,3 +3408,30 @@ body.open .gnb .menu .drop a.m-hl:hover u { transform: none; }
 .fab { margin-top: -145px; }
 @media (max-width: 1440px) { .fab { margin-top: -133px; } }
 @media (max-width: 1100px) { .fab { margin-top: 0; } }
+
+/* ===== v281: 퀵 메뉴 — 가장자리에서 띄운 둥근 캡슐. 글씨 가운데, 화살표는 글 끝에, 구분선은 안쪽 짧게, TOP은 동그란 테두리 ===== */
+.fab { right: 16px; width: 96px; margin-top: -128px; text-align: center; border: 1px solid #DDE4EC; border-radius: 20px; background: #fff;
+  box-shadow: 0 22px 44px -26px rgba(14,40,80,.5), 0 2px 8px rgba(14,40,80,.06); }
+.fab::before { content: ''; display: block; width: 20px; height: 3px; margin: 13px auto 0; border-radius: 3px; background: var(--primary); }
+.fab a, .fab-top { position: relative; }
+.fab a { display: block; padding: 15px 6px 16px; border: 0; background: none; color: var(--ink); }
+.fab a + a::before, .fab-top::before { content: ''; position: absolute; top: 0; left: 20px; right: 20px; height: 1px; background: #E3E9F0; }
+.fab a b { display: inline; font-size: 15.5px; font-weight: 800; letter-spacing: -.5px; line-height: 1.42; transition: color .18s; }
+.fab a i { display: inline-block; width: auto; height: auto; margin: 0 0 0 3px; border: 0; border-radius: 0; font-size: 14.5px; font-weight: 800; line-height: 1; color: var(--primary); vertical-align: 1px; transition: transform .18s ease; }
+.fab a:hover { background: none; } .fab a:hover b { color: var(--primary); }
+.fab a:hover i { transform: translateX(3px); border: 0; }
+.fab-top { display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; width: 100%; padding: 14px 0 15px; font-size: 10.5px; font-weight: 800; letter-spacing: 1.6px; color: #8794A3; }
+.fab-top i { display: grid; place-items: center; width: 32px; height: 32px; margin: 0; border: 1px solid #C9D3DE; border-radius: 50%; font-size: 14px; font-weight: 800; color: var(--primary); transition: transform .18s ease, border-color .18s ease; }
+.fab-top:hover { background: none; color: var(--primary); } .fab-top:hover i { transform: translateY(-2px); border-color: var(--primary); }
+@media (max-width: 1440px) { .fab { right: 10px; width: 92px; margin-top: -126px; border-radius: 18px; } .fab a { padding: 14px 6px 15px; gap: 0; } .fab a b { font-size: 15px; } .fab a i { width: auto; height: auto; font-size: 14px; } }
+@media (max-width: 1100px) {
+  .fab { left: 10px; right: 10px; width: auto; margin-top: 0; border: 1px solid #DDE4EC; border-radius: 16px; box-shadow: 0 12px 28px -16px rgba(14,40,80,.5), 0 2px 8px rgba(14,40,80,.06); }
+  .fab::before { display: none; }
+  .fab a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 13px 8px; }
+  .fab a + a::before { top: 12px; bottom: 12px; left: 0; right: auto; width: 1px; height: auto; }
+  .fab a b { font-size: 15.5px; } .fab a i { align-self: center; width: auto; height: auto; margin: 0; font-size: 14.5px; }
+}
+@media (min-width: 1101px) and (max-width: 1440px) { .fab { right: 4px; width: 86px; } .fab a + a::before, .fab-top::before { left: 16px; right: 16px; } }
+.fab { margin-top: -140px; }
+@media (max-width: 1440px) { .fab { margin-top: -138px; } }
+@media (max-width: 1100px) { .fab { margin-top: 0; } .fab-top { display: none; } }

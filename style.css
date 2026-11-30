@@ -3589,3 +3589,16 @@ html[lang="en"] .cm-sem i { display: block; margin: 2px 0 0; }
 @media (max-width: 1439px) { html[lang="en"] .cm { min-width: 984px; } }
 /* v321 영어 표도 한글처럼 PC에서 옆으로 밀리지 않게: 폭은 줄이고, 줄 수가 늘어나는 만큼 카드 높이를 함께 키워 통일 */
 @media (max-width: 1439px) { html[lang="en"] .cm { min-width: 920px; } html[lang="en"] .mc { min-height: 88px; } }
+/* v322 전공이수체계도만: 901~1279px에서는 왼쪽 메뉴를 위쪽 가로 탭으로 올려 표가 본문 폭을 다 쓰게 (옆으로 밀리지 않음) */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .lnb-layout:has(#cmap) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .lnb-layout:has(#cmap) .lnb { position: static; }
+  .lnb-layout:has(#cmap) .lnb .subtabs { flex-direction: row; overflow-x: auto; }
+  .lnb-layout:has(#cmap) .lnb .subtabs a { flex: 1 1 auto; justify-content: center; gap: 6px; border-top: 0; white-space: nowrap; }
+  .lnb-layout:has(#cmap) .lnb .subtabs a + a { border-left: 1px solid var(--line); }
+  .lnb-layout:has(#cmap) .lnb .subtabs a.on { box-shadow: inset 0 -3px 0 var(--primary); }
+  .lnb-layout:has(#cmap) .lnb-t { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1279px) {
+  html[lang="en"] .lnb-layout:has(#cmap) .lnb .subtabs a { padding: 12px 10px; font-size: 14.5px; white-space: normal; text-align: center; line-height: 1.25; }
+}

@@ -5,20 +5,20 @@ const HOVER = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const MENU = [
   { name: '소개',   subs: [['학과소개'], ['학과장 인사말'], ['교수진', 'faculty.html'], ['연혁'], ['방문안내']] },
   { name: '입학',   subs: [['학부'], ['대학원']] },
-  { name: '학부',   subs: [['교과과정'], ['전공이수체계도'], ['학사안내', 'https://ehaksa.hanyang.ac.kr'], ['학생활동'], ['학사일정'], ['장학안내', 'https://www.hanyang.ac.kr/web/www/esc']] },
-  { name: '대학원', subs: [['교과과정'], ['학위취득 로드맵'], ['학사안내', 'http://www.grad.hanyang.ac.kr/academics/enrollment.php'], ['논문심사', 'http://www.grad.hanyang.ac.kr/academics/report.php'], ['학사일정', 'http://www.grad.hanyang.ac.kr/academics/calendar.php'], ['장학안내']] },
+  { name: '학부',   subs: [['교과과정'], ['전공이수체계도'], ['학사안내', 'https://ehaksa.hanyang.ac.kr'], ['학생활동'], ['학사일정'], ['장학안내', 'https://www.hanyang.ac.kr/web/www/esc']], order: [1, 0, 2, 3, 4, 5] },
+  { name: '대학원', subs: [['교과과정'], ['학위취득 로드맵'], ['학사안내', 'http://www.grad.hanyang.ac.kr/academics/enrollment.php'], ['논문심사', 'http://www.grad.hanyang.ac.kr/academics/report.php'], ['학사일정', 'http://www.grad.hanyang.ac.kr/academics/calendar.php'], ['장학안내']], order: [5, 0, 1, 2, 3, 4] },
   { name: '연구',   subs: [['연구실'], ['사업단'], ['리서치 프로파일']] },
   { name: '게시판', subs: [['공지사항', 'board.html?c=공지'], ['뉴스', 'news.html'], ['취업정보', 'board.html?c=취업'], ['갤러리'], ['자료실'], ['행사일정']] },
 ];
-// 펼침 메뉴에서 파란 글씨로 눈에 띄게 할 항목 (퀵바에는 넣지 않음)
-const MENU_HL = new Set(['소개/교수진', '연구/연구실']);
+// 메뉴에 보이는 순서: order가 있으면 그 순서대로 (전공이수체계도 · 장학안내를 맨 위로). 주소의 s 번호는 바뀌지 않음
+const subOrder = m => MENU[m].order || MENU[m].subs.map((_, i) => i);
+// 펼침 메뉴에서 파란 굵은 글씨 + 밑줄로 강조할 항목 (값이 있으면 펼침 메뉴에서만 그 이름으로 표시)
+const MENU_HL = { '소개/교수진': '', '학부/전공이수체계도': '', '대학원/장학안내': '대학원·장학' };
 const subHref = (m, s) => MENU[m].subs[s][1] || `sub.html?m=${m}&s=${s}`;
 // 학교·대학원 사이트에서 안내하는 메뉴는 누르면 그 사이트로 바로 (새 탭)
 const extA = h => /^https?:/.test(h) ? ' target="_blank" rel="noopener" data-ext' : '';
 const extI = h => /^https?:/.test(h) ? '<i class="m-ext" aria-hidden="true">↗</i>' : '';
 
-// 펼침 메뉴에서 따로 강조할 두 항목 (홈 하단 두 갈래 안내와 같은 내용)
-const HOT = { 2: '<li><a class="hot" href="sub.html?m=1&s=0">전공 가이드 <span>→</span></a></li>', 3: '<li><a class="hot hot2" href="sub.html?m=3&s=5">대학원·장학 <span>→</span></a></li>' };
 // 서브 상단 배경: 메뉴별 대표 사진 + 반투명 블루
 const SH_IMG = { '소개': ['robot', 0], '입학': ['mobility', 0], '학부': ['semi', 0], '대학원': ['energy', 0], '연구': ['mfg', 0], '게시판': ['mfg', 1] };
 const SH_DESC = { '소개': '1979년부터 이어온 한양대학교 ERICA 기계공학과를 소개합니다.', '입학': '학부와 대학원 입학 정보를 한눈에 안내합니다.', '학부': '4년 교육과정과 학사 정보를 안내합니다.',
@@ -44,7 +44,7 @@ function setupLNB(active) {
   else {
     const here = location.pathname.split('/').pop() || 'index.html';
     const nav = document.createElement('nav'); nav.className = 'subtabs lnb-nav';
-    nav.innerHTML = MENU[mi].subs.map(([n], si) => { const h = subHref(mi, si); const u = new URL(h, location.href), cur = new URLSearchParams(location.search); const on = u.pathname.split('/').pop() === here && here !== 'sub.html' && (!u.searchParams.get('c') || u.searchParams.get('c') === cur.get('c')); return `<a href="${h}"${extA(h)} class="${on ? 'on' : ''}">${n}${extI(h)}</a>`; }).join('');
+    nav.innerHTML = subOrder(mi).map(si => { const n = MENU[mi].subs[si][0], h = subHref(mi, si); const u = new URL(h, location.href), cur = new URLSearchParams(location.search); const on = u.pathname.split('/').pop() === here && here !== 'sub.html' && (!u.searchParams.get('c') || u.searchParams.get('c') === cur.get('c')); return `<a href="${h}"${extA(h)} class="${on ? 'on' : ''}">${n}${extI(h)}</a>`; }).join('');
     aside.appendChild(nav);
     const pt = sh.querySelector('.subtabs');                 // 페이지 자체 탭(전임/명예교수 등)은 본문 위 작은 탭으로
     if (pt) { pt.classList.remove('subtabs'); pt.classList.add('ptabs'); main.prepend(pt); }
@@ -63,7 +63,8 @@ function renderHeader(active) {
   // 누를 때만 해당 메뉴의 하위 항목이 작게 열림
   const top = MENU.map((m, mi) => `<li>
     <button class="top ${m.name === active ? 'on' : ''}" aria-expanded="false">${m.name}</button>
-    <ul class="drop">${HOT[mi] || ''}${m.subs.map(([n], si) => `<li><a href="${subHref(mi, si)}"${extA(subHref(mi, si))}${MENU_HL.has(m.name + '/' + n) ? ' class="m-hl"' : ''}>${n}${MENU_HL.has(m.name + '/' + n) ? ' <span>→</span>' : ''}${extI(subHref(mi, si))}</a></li>`).join('')}</ul></li>`).join('');
+    <ul class="drop">${subOrder(mi).map(si => { const n = m.subs[si][0], h = subHref(mi, si), k = m.name + '/' + n, hl = k in MENU_HL;
+      return `<li><a href="${h}"${extA(h)}${hl ? ' class="m-hl"' : ''}>${hl ? `<u>${MENU_HL[k] || n}</u>` : n}${extI(h)}</a></li>`; }).join('')}</ul></li>`).join('');
   document.getElementById('header').innerHTML = `
   <header class="gnb">
     <div class="wrap bar">
@@ -107,9 +108,9 @@ function renderHeader(active) {
 }
 
 function renderFooter() {
-  // 화면 오른쪽 가장자리 가운데에 늘 붙어 있는 퀵 메뉴 (대학 사이트들의 오른쪽 퀵 메뉴 방식): 전공 가이드 · 대학원 장학 · 맨 위로
-  if (!document.querySelector('.fab')) document.body.insertAdjacentHTML('beforeend', `<nav class="fab" aria-label="바로가기"><span class="fab-h">QUICK</span>
-    <a href="sub.html?m=1&s=0" title="전공을 아직 못 정했다면"><b>전공 <br>가이드</b><i>→</i></a>
+  // 화면 오른쪽 가장자리 가운데에 늘 붙어 있는 퀵 메뉴 (대학 사이트들의 오른쪽 퀵 메뉴 방식): 전공이수체계도 · 대학원 장학 · 맨 위로
+  if (!document.querySelector('.fab')) document.body.insertAdjacentHTML('beforeend', `<nav class="fab" aria-label="바로가기">
+    <a href="sub.html?m=2&s=1" title="4년 전공 흐름 한눈에"><b>전공이수<br>체계도</b><i>→</i></a>
     <a href="sub.html?m=3&s=5" title="대학원을 고민한다면"><b>대학원 <br>장학</b><i>→</i></a>
     <button type="button" class="fab-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' })" aria-label="맨 위로">TOP<i>↑</i></button></nav>`);
   // 홈 첫 화면에는 같은 버튼이 이미 있으므로, 첫 화면을 지나 내려온 뒤부터 보이게 함 (스크롤 이벤트 없이 화면 진입 감지만 사용)
@@ -545,3 +546,4 @@ Object.assign(EN, { '류 근': 'Keun Ryu' });
 // 방문안내 지도 그림 위 글자
 Object.assign(EN, { '제5공학관': 'Eng. Bldg. 5', '크게 보기 ↗': 'View larger ↗' });
 Object.assign(EN, { '기계 설계': 'Mechanical Design' });
+Object.assign(EN, { '전공이수': 'Course ', '체계도': 'Roadmap' });

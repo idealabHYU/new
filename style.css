@@ -3369,3 +3369,8 @@ html[lang="en"] .lnb-main .filters button b { white-space: normal; text-align: c
   .gnb.mega .menu > li:nth-child(2) .drop li:nth-child(2) a:not(.hot):not(.hot2) { font-size: 16px; font-weight: 600; color: #3A4756; }
   .gnb.mega .menu > li:nth-child(2) .drop li:nth-child(2) a:not(.hot):not(.hot2):hover { color: var(--primary); }
 }
+
+/* v275 펼침 메뉴: 교수진·연구실을 전공 가이드·대학원·장학처럼 파란 굵은 글씨로 (배경 없음) */
+.gnb .menu .drop a.m-hl, .gnb.mega .menu > li .drop li a.m-hl { color: var(--primary); font-weight: 900; }
+.gnb .menu .drop a.m-hl:hover { color: var(--primary); }
+body.open .gnb .menu .drop a.m-hl { color: var(--primary); font-weight: 700; }

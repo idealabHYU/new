@@ -10,6 +10,8 @@ const MENU = [
   { name: '연구',   subs: [['연구실'], ['사업단'], ['리서치 프로파일']] },
   { name: '게시판', subs: [['공지사항', 'board.html?c=공지'], ['뉴스', 'news.html'], ['취업정보', 'board.html?c=취업'], ['갤러리'], ['자료실'], ['행사일정']] },
 ];
+// 펼침 메뉴에서 파란 글씨로 눈에 띄게 할 항목 (퀵바에는 넣지 않음)
+const MENU_HL = new Set(['소개/교수진', '연구/연구실']);
 const subHref = (m, s) => MENU[m].subs[s][1] || `sub.html?m=${m}&s=${s}`;
 // 학교·대학원 사이트에서 안내하는 메뉴는 누르면 그 사이트로 바로 (새 탭)
 const extA = h => /^https?:/.test(h) ? ' target="_blank" rel="noopener" data-ext' : '';
@@ -61,7 +63,7 @@ function renderHeader(active) {
   // 누를 때만 해당 메뉴의 하위 항목이 작게 열림
   const top = MENU.map((m, mi) => `<li>
     <button class="top ${m.name === active ? 'on' : ''}" aria-expanded="false">${m.name}</button>
-    <ul class="drop">${HOT[mi] || ''}${m.subs.map(([n], si) => `<li><a href="${subHref(mi, si)}"${extA(subHref(mi, si))}>${n}${extI(subHref(mi, si))}</a></li>`).join('')}</ul></li>`).join('');
+    <ul class="drop">${HOT[mi] || ''}${m.subs.map(([n], si) => `<li><a href="${subHref(mi, si)}"${extA(subHref(mi, si))}${MENU_HL.has(m.name + '/' + n) ? ' class="m-hl"' : ''}>${n}${extI(subHref(mi, si))}</a></li>`).join('')}</ul></li>`).join('');
   document.getElementById('header').innerHTML = `
   <header class="gnb">
     <div class="wrap bar">

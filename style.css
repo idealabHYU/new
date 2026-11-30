@@ -3356,3 +3356,8 @@ html[lang="en"] .lnb-main .filters button b { white-space: normal; text-align: c
 .mp-osm { position: absolute; right: 10px; bottom: 6px; font-size: 11px; color: var(--ink-3); text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
 .ab-map-s:hover .mp-big { text-decoration: underline; }
 @media (max-width: 640px) { .ab-map-s { height: 300px; } }
+/* 학과소개 제목: "대한민국 기계공학의 중심" 한 줄 */
+.ed-top h2 .nowrap { white-space: nowrap; }
+.ed-top > div:has(> h2) { container-type: inline-size; }
+.ed-top h2 { font-size: min(46px, 10.2cqi); letter-spacing: -.04em; }
+@media (max-width: 1279px) { .ed-top { grid-template-columns: minmax(0, 1fr); gap: 22px; } }

@@ -533,3 +533,5 @@ Object.assign(EN, {
   "2012년부터 2025년까지 C-Formula(내연기관) 부문에서 탄탄한 엔지니어링 노하우를 축적해 왔으며, 급변하는 모빌리티 패러다임에 발맞춰 E-Formula(전기 포뮬러) 및 자율주행 모빌리티 분야로 영역을 확장하며 새로운 기술 혁신을 이어가고 있습니다.": "From 2012 to 2025 the team built solid engineering know-how in the C-Formula (combustion engine) class, and in step with the shifting mobility paradigm it is now expanding into E-Formula (electric formula) and autonomous mobility, continuing to innovate.",
 });
 Object.assign(EN, { '학생회실': 'Student Council Room', '제1공학관 123호': 'Engineering Building 1, Room 123' });
+// 교수진 분야 이름 (고체 및 구조 등)
+Object.assign(EN, {"고체 및 구조": "Solids & Structures", "열 및 에너지": "Thermal & Energy", "유체 및 유체기계": "Fluids & Fluid Machinery", "동역학 및 제어": "Dynamics & Control", "설계 및 시스템": "Design & Systems", "생산 및 제조": "Manufacturing"});

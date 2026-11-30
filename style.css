@@ -3301,3 +3301,7 @@ html[lang="en"] .pf-name b { white-space: normal; }
 @media (max-width: 640px) { .pf-go { top: 10px; right: 10px; width: 28px; height: 28px; } }
 /* 연구실 둘러보기 카드: 지도교수·위치 라벨 가운데 정렬 */
 #labs .lab-info dt { text-align: center; }
+
+/* v245 교수진 분야 이름이 길어짐(고체 및 구조 등) → 영어는 버튼 안에서 두 줄 허용 */
+html[lang="en"] .lnb-main .filters button { align-items: center; height: auto; min-height: 46px; padding: 6px 10px; line-height: 1.25; }
+html[lang="en"] .lnb-main .filters button b { white-space: normal; text-align: center; }

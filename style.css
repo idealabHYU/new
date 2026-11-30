@@ -3587,3 +3587,5 @@ html[lang="en"] .cm { min-width: 920px; }
 html[lang="en"] .cm-sem i { display: block; margin: 2px 0 0; }
 @media (max-width: 1199px) { html[lang="en"] .cm { min-width: 984px; } }
 @media (max-width: 1439px) { html[lang="en"] .cm { min-width: 984px; } }
+/* v321 영어 표도 한글처럼 PC에서 옆으로 밀리지 않게: 폭은 줄이고, 줄 수가 늘어나는 만큼 카드 높이를 함께 키워 통일 */
+@media (max-width: 1439px) { html[lang="en"] .cm { min-width: 920px; } html[lang="en"] .mc { min-height: 88px; } }

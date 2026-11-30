@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=289">
+<link rel="stylesheet" href="style.css?v=294">
 </head>
 <body>
 <div id="header"></div>
@@ -19,8 +19,8 @@
 <main class="wrap pg" id="content"></main>
 <div id="footer"></div>
 
-<script src="data.js?v=289"></script>
-<script src="common.js?v=289"></script>
+<script src="data.js?v=294"></script>
+<script src="common.js?v=294"></script>
 <script>
 // 내용 출처: 현행 mech.hanyang.ac.kr (학과소개 -26-, 인사말 -27, 연혁 -29, 방문안내 -31, 교과과정 -19/-14, 학생회 -23, 장학 -32/-33, 사업단 -13, 리서치프로파일 -30)
 const q = new URLSearchParams(location.search);
@@ -166,29 +166,34 @@ const CMAP = [
   [4, 1, 18, [['기계역학', 3, 'a'], ['응용유한요소해석', 3, 'a'], ['열시스템설계', 3, 'a'], ['유체기계설계', 3, 'a'], ['기계캡스톤디자인2', 3, 'a'], ['자동제어', 3, 'a'], ['기계공학특론', 1, 'a']]],
   [4, 2, 24, [['기계융합제조공정설계', 3, 'a'], ['융합기계설계', 3, 'a'], ['설계방법론', 3, 'a'], ['수송기계설계', 3, 'a'], ['기계캡스톤디자인3', 3, 'a'], ['응용기계시스템설계', 3, 'a'], ['탄성학설계', 3, 'a'], ['동력기계설계', 3, 'a']]],
 ];
-// 4대 역학별 추천 경로: 학과 공식 트랙이 아니라, 과목 이름과 내용의 연결에 따라 정리한 추천 (순서 = 듣는 순서)
+// 6대 분야별 추천 경로 (분야 이름·순서는 교수진 페이지의 GROUPS와 같음). 설계·생산 과목은 학과 교수님이 정해 주신 목록 그대로, 순서 = 듣는 순서
 const CTRK = {
-  solid: { name: '고체역학', one: '힘을 받은 물체가 얼마나 버티고 얼마나 변형되는지 다룹니다.', job: '자동차 · 항공기 · 로봇 · 반도체 장비',
+  solid: { one: '힘을 받은 물체가 얼마나 버티고 얼마나 변형되는지 다룹니다.', job: '자동차 · 항공기 · 로봇 · 반도체 장비',
     list: ['정역학', '고체역학', '기계재료설계', '고체역학응용설계', '기계설계', '기계제작공정', '응용유한요소해석', '설계방법론', '탄성학설계'] },
-  thermo: { name: '열역학', one: '열과 에너지가 어떻게 이동하고 일로 바뀌는지 다룹니다.', job: '배터리 · 발전소 · 에어컨 · 반도체',
+  thermo: { one: '열과 에너지가 어떻게 이동하고 일로 바뀌는지 다룹니다.', job: '배터리 · 발전소 · 에어컨 · 반도체',
     list: ['열역학', '열역학응용설계', '수치계산', '열전달', '열시스템설계', '동력기계설계'] },
-  fluid: { name: '유체역학', one: '공기와 물처럼 흐르는 물질의 움직임을 다룹니다.', job: '항공기 · 로켓 · 풍력발전 · 선박',
+  fluid: { one: '공기와 물처럼 흐르는 물질의 움직임을 다룹니다.', job: '항공기 · 로켓 · 풍력발전 · 선박',
     list: ['유체역학', '유체역학응용설계', '수치계산', '열전달', '유체기계설계', '동력기계설계'] },
-  dyn: { name: '동역학', one: '움직이는 물체의 운동과 진동, 그리고 제어를 다룹니다.', job: '로봇 · 자율주행차 · 드론 · 방위산업',
+  dyn: { one: '움직이는 물체의 운동과 진동, 그리고 제어를 다룹니다.', job: '로봇 · 자율주행차 · 드론 · 방위산업',
     list: ['정역학', '동역학', '기계계측공학', '계측시스템설계및응용', '기계진동학', '기계역학', '자동제어', '수송기계설계', '응용기계시스템설계'] },
+  design: { one: '기계를 구상하고 도면과 3D 모델로 구체화하는 과정을 다룹니다.', job: '자동차 · 항공기 · 로봇 · 드론',
+    list: ['CADD', '기계공학입문설계', '기계설계', '컴퓨터지원설계', '설계방법론'] },
+  prod: { one: '재료를 고르고 가공해 실제 제품으로 만드는 공정을 다룹니다.', job: '반도체 · 배터리 · 자동차 · 선박',
+    list: ['기계재료설계', '기계공작실습', '기계가공과공정설계', '기계가공실습', '기계융합제조공정설계'] },
 };
-// 전체 보기 맨 위: 네 역학을 모두 배우고, 그만큼 넓은 진로로 이어진다는 안내 (진로는 위 CTRK의 것을 모아 중복만 뺌)
+Object.keys(CTRK).forEach(k => CTRK[k].name = GROUPS.find(g => g.id === k).name);
+// 전체 보기 맨 위: 다양한 산업(진로)에 필요한 6대 분야를 체계적으로 배운다는 안내 (진로는 위 CTRK의 것을 모아 중복만 뺌)
 const cmAll = () => { const jobs = [...new Set(Object.values(CTRK).flatMap(t => t.job.split(' · ')).map(x => x.replace(' 장비', '')))];
-  return `<div class="cm-head"><b>4대 역학을 <em>모두</em> 배웁니다</b><p>고체 · 열 · 유체 · 동역학을 2학년에 모두 익히고, 어느 산업으로든 나아갑니다.</p></div>
+  return `<div class="cm-head"><b>다양한 산업에 필요한 <em>6대 분야</em>를 체계적으로 배웁니다</b><p>고체 · 열 · 유체 · 동역학에 설계 · 생산까지, 1학년부터 4학년까지 단계별로 익힙니다.</p></div>
     <div class="cm-job"><span>이어지는 진로</span><ul>${jobs.map(x => `<li>${x}</li>`).join('')}</ul></div>
-    <div class="cm-all"><span>역학별 진로</span><div>${Object.entries(CTRK).map(([k, t]) => `<button type="button" data-trk="${k}"><b>${t.name}</b><small>${t.job.split(' · ').map(x => `<i>${x}</i>`).join('')}</small></button>`).join('')}</div></div>`; };
+    <div class="cm-all"><span>분야별 진로</span><div>${Object.entries(CTRK).map(([k, t]) => `<button type="button" data-trk="${k}"><b>${t.name}</b><small>${t.job.split(' · ').map(x => `<i>${x}</i>`).join('')}</small></button>`).join('')}</div></div>`; };
 const CTYPE = { b: '전공기초', c: '전공핵심', a: '전공심화' };
 // 긴 과목명은 원본 이미지처럼 뜻이 끊기는 자리에서 줄바꿈 (숫자 = 앞 줄 글자 수)
 const CBR = { '일반물리학실험1': 5, '기계공학입문설계': 4, '고체역학응용설계': 4, '열역학응용설계': 3, '유체역학응용설계': 4, '공학설계및응용': 4, '공학설계및응용2': 4, '컴퓨터지원설계': 3,
   '계측시스템설계및응용': 5, '기계가공과공정설계': 5, '기계캡스톤디자인1': 5, '기계캡스톤디자인2': 5, '기계캡스톤디자인3': 5, '응용유한요소해석': 4, '기계융합제조공정설계': 6, '응용기계시스템설계': 4 };
 const cbr = n => CBR[n] && LANG !== 'en' ? n.slice(0, CBR[n]) + '<wbr>' + n.slice(CBR[n]) : n;   // 영어 화면은 과목명 통째로(번역되도록)
 const mapPage = () => `
-  <div class="cl-seg five" id="mtabs"><button class="on" data-t="">전체 보기</button>${Object.entries(CTRK).map(([k, v]) => `<button data-t="${k}">${v.name}</button>`).join('')}</div>
+  <div class="cl-seg seven" id="mtabs"><button class="on" data-t="">전체 보기</button>${Object.entries(CTRK).map(([k, v]) => `<button data-t="${k}">${v.name}</button>`).join('')}</div>
   <div class="cm-info" id="minfo">${cmAll()}</div>
   <ul class="cm-legend"><li><i class="mc b"></i>전공기초</li><li><i class="mc c"></i>전공핵심</li><li><i class="mc a"></i>전공심화</li></ul>
   <div class="cm-scroll"><div class="cm" id="cmap">

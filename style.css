@@ -3486,3 +3486,32 @@ body.open .gnb .menu .drop a.m-hl:hover u { transform: none; }
 @media (min-width: 1101px) and (max-width: 1440px) { .fab { right: 2px; width: 98px; margin-top: -158px; } }
 .cm-all button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
 .cm-all button small i:not(:last-child)::after { content: '·'; margin: 0 5px; color: #9AA7B5; }
+
+/* v290 이수체계도 6대 분야: 탭 7개(글자 폭대로 한 줄을 채움) · 분야별 진로 3열 2줄 */
+.cl-seg.seven { display: flex; flex-wrap: wrap; }
+.cl-seg.seven button { flex: 1 1 auto; padding: 0 12px; font-size: 16.5px; letter-spacing: -.4px; white-space: nowrap; }
+@media (min-width: 901px) {
+  .cm-all > div { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 0; }
+  .cm-all button:nth-child(3n+1) { padding-left: 0; border-left: 0; }
+  .cm-all button:nth-child(3n+2), .cm-all button:nth-child(3n) { padding-left: 20px; border-left: 1px solid var(--line); }
+}
+@media (max-width: 900px) {
+  .cl-seg.seven { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cl-seg.seven button { padding: 0 4px; font-size: 15.5px; }
+  .cl-seg.seven button:first-child { grid-column: 1 / -1; }
+}
+/* 탭 7개가 한 줄에 안 들어가는 폭(901~1199px)과 영어 화면: '전체 보기' 한 줄 + 3칸씩 두 줄 */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .cl-seg.seven { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cl-seg.seven button:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 901px) {
+  html[lang="en"] .cl-seg.seven { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html[lang="en"] .cl-seg.seven button:first-child { grid-column: 1 / -1; }
+}
+html[lang="en"] .cl-seg.seven button { white-space: normal; line-height: 1.2; text-align: center; }
+@media (max-width: 900px) { html[lang="en"] .cl-seg.seven button { font-size: 14px; letter-spacing: -.3px; } }
+html[lang="en"] .cm-all button b { display: block; }
+html[lang="en"] .cm-all button small i { white-space: normal; }
+html[lang="en"] .cm-all button small { display: flex; flex-wrap: wrap; }
+html[lang="en"] .cm-all button small i { white-space: normal; }

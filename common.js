@@ -549,3 +549,11 @@ Object.assign(EN, { '기계 설계': 'Mechanical Design' });
 Object.assign(EN, { '전공이수': 'Course ', '체계도': 'Roadmap' });
 // 전공이수체계도 전체 보기 안내
 Object.assign(EN, { '4대 역학을': 'We teach', '모두': 'all four', '배웁니다': 'core mechanics', '고체 · 열 · 유체 · 동역학을 2학년에 모두 익히고, 어느 산업으로든 나아갑니다.': 'Students learn solid, thermal, fluid and dynamics in year 2, opening a path to any industry.', '역학별 진로': 'Careers by field' });
+// 전공이수체계도 6대 분야
+Object.assign(EN, { '다양한 산업에 필요한': 'For diverse industries, we teach', '6대 분야': 'six core fields', '를 체계적으로 배웁니다': ' step by step',
+  '고체 · 열 · 유체 · 동역학에 설계 · 생산까지, 1학년부터 4학년까지 단계별로 익힙니다.': 'Solids, thermal, fluids and dynamics plus design and manufacturing, built up year by year from year 1 to 4.',
+  '분야별 진로': 'Careers by field', '기계를 구상하고 도면과 3D 모델로 구체화하는 과정을 다룹니다.': 'How a machine goes from concept to drawings and 3D models.',
+  '재료를 고르고 가공해 실제 제품으로 만드는 공정을 다룹니다.': 'How materials are selected and processed into real products.' });
+Object.assign(EN, { '항공기': 'Aircraft', '배터리': 'Batteries', '발전소': 'Power plants', '에어컨': 'HVAC', '로켓': 'Rockets', '풍력발전': 'Wind power', '선박': 'Ships',
+  '자율주행차': 'Self-driving cars', '드론': 'Drones', '방위산업': 'Defense', '이어지는 진로': 'Career paths', '추천 과목': 'Recommended courses' });
+Object.assign(EN, { '1학년 탐색부터 4학년 캡스톤까지,': 'From first-year exploration to senior capstone,', '기계공학 4년 로드맵': 'a four-year ME roadmap' });

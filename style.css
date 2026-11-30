@@ -3374,3 +3374,6 @@ html[lang="en"] .lnb-main .filters button b { white-space: normal; text-align: c
 .gnb .menu .drop a.m-hl, .gnb.mega .menu > li .drop li a.m-hl { color: var(--primary); font-weight: 900; }
 .gnb .menu .drop a.m-hl:hover { color: var(--primary); }
 body.open .gnb .menu .drop a.m-hl { color: var(--primary); font-weight: 700; }
+/* 교수진·연구실도 전공 가이드처럼 → 화살표 */
+.gnb .menu .drop a.m-hl span { margin-left: 3px; color: var(--primary); font-size: 16px; font-weight: 900; display: inline-block; transition: transform .2s; }
+.gnb .menu .drop a.m-hl:hover span { transform: translateX(3px); }

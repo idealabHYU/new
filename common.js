@@ -63,7 +63,7 @@ function renderHeader(active) {
   // 누를 때만 해당 메뉴의 하위 항목이 작게 열림
   const top = MENU.map((m, mi) => `<li>
     <button class="top ${m.name === active ? 'on' : ''}" aria-expanded="false">${m.name}</button>
-    <ul class="drop">${HOT[mi] || ''}${m.subs.map(([n], si) => `<li><a href="${subHref(mi, si)}"${extA(subHref(mi, si))}${MENU_HL.has(m.name + '/' + n) ? ' class="m-hl"' : ''}>${n}${extI(subHref(mi, si))}</a></li>`).join('')}</ul></li>`).join('');
+    <ul class="drop">${HOT[mi] || ''}${m.subs.map(([n], si) => `<li><a href="${subHref(mi, si)}"${extA(subHref(mi, si))}${MENU_HL.has(m.name + '/' + n) ? ' class="m-hl"' : ''}>${n}${MENU_HL.has(m.name + '/' + n) ? ' <span>→</span>' : ''}${extI(subHref(mi, si))}</a></li>`).join('')}</ul></li>`).join('');
   document.getElementById('header').innerHTML = `
   <header class="gnb">
     <div class="wrap bar">

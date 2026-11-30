@@ -566,3 +566,4 @@ Object.assign(EN, { '모빌리티': 'Mobility', '에너지': 'Energy', '이차�
   'CAD와 설계 방법론으로 기계 시스템을 구상하고 구체화합니다.': 'Conceiving and detailing mechanical systems with CAD and design methodology.',
   '소재 선정부터 가공 · 공정 설계까지 제조 기술 전반을 다룹니다.': 'Manufacturing technology from material selection to machining and process design.' });
 Object.assign(EN, { '소재·부품': 'Materials & parts', '공조·냉동': 'HVAC & refrigeration', '산업기계': 'Industrial machinery', '정밀기기': 'Precision instruments', '디스플레이': 'Displays', '스마트팩토리': 'Smart factories' });
+Object.assign(EN, { '의료기기': 'Medical devices', '가전·전자': 'Home appliances & electronics' });

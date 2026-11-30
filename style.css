@@ -3320,3 +3320,13 @@ html[lang="en"] .lnb-main .filters button b { white-space: normal; text-align: c
 .cl-dl.cl-club dt { padding-left: 0; padding-right: 28px; }
 .cl-dl.cl-club dd { padding-left: 20px; }
 @media (max-width: 760px) { .cl-dl.cl-club { grid-template-columns: 1fr; } .cl-dl.cl-club dt { padding: 20px 4px 0; } .cl-dl.cl-club dd { padding-left: 4px; } }
+/* v251 교수진 분야 버튼: 이름이 길어져(유체 및 유체기계) 같은 폭 칸에서 넘침 → PC에서는 글자 길이만큼 폭, 가운데 모아 줄바꿈 */
+@media (min-width: 901px) {
+  .lnb-main .filters { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+  .lnb-main .filters button { flex: 0 0 auto; width: auto; min-width: 0; padding: 0 18px; }
+}
+@media (min-width: 901px) {
+  .lnb-main .filters button { flex: 1 1 auto; justify-content: center; padding: 0 10px; }
+  .lnb-main .filters button b { font-size: 15.5px; }
+}
+@media (max-width: 900px) { .lnb-main .filters button:first-child { grid-column: 1 / -1; } }

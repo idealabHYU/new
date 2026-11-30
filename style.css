@@ -3312,3 +3312,11 @@ html[lang="en"] .lnb-main .filters button b { white-space: normal; text-align: c
 /* v248 학생활동: 왼쪽 단체 이름 칸 가운데 정렬 */
 .cl-dl.cl-club dt { text-align: center; }
 @media (max-width: 760px) { .cl-dl.cl-club dt { text-align: left; } }
+/* v249 단체 이름: 칸의 가로·세로 정가운데 + 글씨 키움 */
+.cl-dl.cl-club dt { display: flex; align-items: center; justify-content: center; text-align: center; font-size: 22px; letter-spacing: -.3px; line-height: 1.35; }
+@media (max-width: 760px) { .cl-dl.cl-club dt { display: block; text-align: left; font-size: 20px; } }
+/* v250 단체 이름이 오른쪽으로 쏠려 보임(왼쪽 메뉴와의 여백까지 한 칸처럼 보여서) → 이름을 왼쪽으로 당기고 본문과 간격 띄움 */
+.cl-dl.cl-club { grid-template-columns: 200px minmax(0, 1fr); }
+.cl-dl.cl-club dt { padding-left: 0; padding-right: 28px; }
+.cl-dl.cl-club dd { padding-left: 20px; }
+@media (max-width: 760px) { .cl-dl.cl-club { grid-template-columns: 1fr; } .cl-dl.cl-club dt { padding: 20px 4px 0; } .cl-dl.cl-club dd { padding-left: 4px; } }

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=264">
+<link rel="stylesheet" href="style.css?v=267">
 </head>
 <body>
 <div id="header"></div>
@@ -19,8 +19,8 @@
 <main class="wrap pg" id="content"></main>
 <div id="footer"></div>
 
-<script src="data.js?v=264"></script>
-<script src="common.js?v=264"></script>
+<script src="data.js?v=267"></script>
+<script src="common.js?v=267"></script>
 <script>
 // 내용 출처: 현행 mech.hanyang.ac.kr (학과소개 -26-, 인사말 -27, 연혁 -29, 방문안내 -31, 교과과정 -19/-14, 학생회 -23, 장학 -32/-33, 사업단 -13, 리서치프로파일 -30)
 const q = new URLSearchParams(location.search);
@@ -316,7 +316,7 @@ const PAGES = {
       <ol>${[...HIST].reverse().filter(([y]) => +y >= from && +y <= to).map(([y, ev]) => `<li class="${['1979', '1999', '2004', '2010', '2020'].includes(y) ? 'k' : ''}"><time>${y}</time><div>${ev.map(x => `<p>${x}</p>`).join('')}</div></li>`).join('')}</ol></section>`).join('')}</div>`,
 
   '0-4': `${TOP('LOCATION', '찾아오시는 길')}
-    <div class="ab-map"><iframe src="https://maps.google.com/maps?q=%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90%20ERICA%20%EC%A0%9C5%EA%B3%B5%ED%95%99%EA%B4%80&z=17&output=embed" loading="lazy" title="한양대학교 ERICA 지도"></iframe></div>
+    <a class="ab-map ab-map-s" href="https://map.kakao.com/?q=%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90%20ERICA%20%EC%A0%9C5%EA%B3%B5%ED%95%99%EA%B4%80" target="_blank" rel="noopener" aria-label="카카오맵에서 제5공학관 위치 크게 보기"><img src="img/map-eng5.webp" alt="한양대학교 ERICA 제5공학관 위치 지도" width="1400" height="560" decoding="async"><span class="mp-pin" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 31s10-11.2 10-19A10 10 0 0 0 2 12c0 7.8 10 19 10 19z"/><circle cx="12" cy="12" r="3.8"/></svg></span><span class="mp-lab"><b>제5공학관</b>기계공학과</span><span class="mp-big">크게 보기 ↗</span><small class="mp-osm">© OpenStreetMap contributors</small></a>
     ${ROWS([['주소', '(15588) 경기도 안산시 상록구 한양대학로 55<br>한양대학교 공학대학 기계공학과'], ['행정팀', '제3공학관 204호'], ['연락처', '학부 031-400-5115<br>대학원 031-400-5116']])}
     ${LINKS(link('카카오맵에서 보기', 'https://map.kakao.com/?q=%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90%20ERICA%20%EC%A0%9C5%EA%B3%B5%ED%95%99%EA%B4%80'), link('네이버지도에서 보기', 'https://map.naver.com/p/search/%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90%20ERICA%20%EC%A0%9C5%EA%B3%B5%ED%95%99%EA%B4%80'))}`,
 

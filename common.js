@@ -69,7 +69,7 @@ function renderHeader(active) {
   <header class="gnb">
     <div class="wrap bar">
       <a class="logo" href="index.html" aria-label="한양대학교 기계공학과 홈">
-        <img class="emb" src="img/hanyang-emblem.webp" alt="" width="48" height="49">
+        <img class="emb" src="img/hanyang-emblem-flat.svg" alt="" width="48" height="49">
         <b class="uni">한양대학교</b><span class="sep"></span><b>기계공학과</b>
       </a>
       <ul class="menu"><li class="m-utl">

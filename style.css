@@ -3308,3 +3308,7 @@ html[lang="en"] .lnb-main .filters button b { white-space: normal; text-align: c
 
 /* v247 학생활동: 왼쪽 칸에 단체 이름 → 오른쪽 첫 문단 위 여백 없애 이름과 첫 줄 높이 맞춤 */
 .cl-dl dd > .cl-para:first-child { margin-top: 0; }
+
+/* v248 학생활동: 왼쪽 단체 이름 칸 가운데 정렬 */
+.cl-dl.cl-club dt { text-align: center; }
+@media (max-width: 760px) { .cl-dl.cl-club dt { text-align: left; } }

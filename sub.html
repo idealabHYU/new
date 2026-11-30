@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=295">
+<link rel="stylesheet" href="style.css?v=299">
 </head>
 <body>
 <div id="header"></div>
@@ -19,8 +19,8 @@
 <main class="wrap pg" id="content"></main>
 <div id="footer"></div>
 
-<script src="data.js?v=295"></script>
-<script src="common.js?v=295"></script>
+<script src="data.js?v=299"></script>
+<script src="common.js?v=299"></script>
 <script>
 // 내용 출처: 현행 mech.hanyang.ac.kr (학과소개 -26-, 인사말 -27, 연혁 -29, 방문안내 -31, 교과과정 -19/-14, 학생회 -23, 장학 -32/-33, 사업단 -13, 리서치프로파일 -30)
 const q = new URLSearchParams(location.search);
@@ -168,22 +168,22 @@ const CMAP = [
 ];
 // 6대 분야별 추천 경로 (분야 이름·순서는 교수진 페이지의 GROUPS와 같음). 설계·생산 과목은 학과 교수님이 정해 주신 목록 그대로, 순서 = 듣는 순서
 const CTRK = {
-  solid: { one: '힘을 받은 물체가 얼마나 버티고 얼마나 변형되는지 다룹니다.', job: '자동차 · 항공기 · 로봇 · 반도체 장비',
+  solid: { one: '재료와 구조물의 강도 · 변형 · 파손을 해석하고 설계합니다.', job: '모빌리티 · 항공우주 · 로봇 · 반도체',
     list: ['정역학', '고체역학', '기계재료설계', '고체역학응용설계', '기계설계', '기계제작공정', '응용유한요소해석', '설계방법론', '탄성학설계'] },
-  thermo: { one: '열과 에너지가 어떻게 이동하고 일로 바뀌는지 다룹니다.', job: '배터리 · 발전소 · 에어컨 · 반도체',
+  thermo: { one: '열역학과 열전달을 바탕으로 에너지 변환과 열관리 시스템을 다룹니다.', job: '에너지 · 이차전지 · 반도체 · 플랜트',
     list: ['열역학', '열역학응용설계', '수치계산', '열전달', '열시스템설계', '동력기계설계'] },
-  fluid: { one: '공기와 물처럼 흐르는 물질의 움직임을 다룹니다.', job: '항공기 · 로켓 · 풍력발전 · 선박',
+  fluid: { one: '유동 현상을 해석하고 펌프 · 터빈 같은 유체기계를 설계합니다.', job: '항공우주 · 에너지 · 조선해양 · 플랜트',
     list: ['유체역학', '유체역학응용설계', '수치계산', '열전달', '유체기계설계', '동력기계설계'] },
-  dyn: { one: '움직이는 물체의 운동과 진동, 그리고 제어를 다룹니다.', job: '로봇 · 자율주행차 · 드론 · 방위산업',
+  dyn: { one: '기계 시스템의 운동과 진동을 해석하고 제어기를 설계합니다.', job: '로봇 · 모빌리티 · 항공우주 · 국방',
     list: ['정역학', '동역학', '기계계측공학', '계측시스템설계및응용', '기계진동학', '기계역학', '자동제어', '수송기계설계', '응용기계시스템설계'] },
-  design: { one: '기계를 구상하고 도면과 3D 모델로 구체화하는 과정을 다룹니다.', job: '자동차 · 항공기 · 로봇 · 드론',
+  design: { one: 'CAD와 설계 방법론으로 기계 시스템을 구상하고 구체화합니다.', job: '모빌리티 · 항공우주 · 로봇 · 국방',
     list: ['CADD', '기계공학입문설계', '기계설계', '컴퓨터지원설계', '설계방법론'] },
-  prod: { one: '재료를 고르고 가공해 실제 제품으로 만드는 공정을 다룹니다.', job: '반도체 · 배터리 · 자동차 · 선박',
+  prod: { one: '소재 선정부터 가공 · 공정 설계까지 제조 기술 전반을 다룹니다.', job: '반도체 · 이차전지 · 모빌리티 · 조선해양',
     list: ['기계재료설계', '기계공작실습', '기계가공과공정설계', '기계가공실습', '기계융합제조공정설계'] },
 };
 Object.keys(CTRK).forEach(k => CTRK[k].name = GROUPS.find(g => g.id === k).name);
 // 전체 보기 맨 위: 다양한 산업(진로)에 필요한 6대 분야를 체계적으로 배운다는 안내 (진로는 위 CTRK의 것을 모아 중복만 뺌)
-const cmAll = () => { const jobs = [...new Set(Object.values(CTRK).flatMap(t => t.job.split(' · ')).map(x => x.replace(' 장비', '')))];
+const cmAll = () => { const jobs = [...new Set(Object.values(CTRK).flatMap(t => t.job.split(' · ')))];
   return `<div class="cm-head"><b>다양한 산업에 필요한 <em>6대 분야</em>를 체계적으로 배웁니다</b><p>고체 · 열 · 유체 · 동역학에 설계 · 생산까지, 1학년부터 4학년까지 단계별로 익힙니다.</p></div>
     <div class="cm-job"><span>이어지는 진로</span><ul>${jobs.map(x => `<li>${x}</li>`).join('')}</ul></div>
     <div class="cm-all"><span>분야별 진로</span><div>${Object.entries(CTRK).map(([k, t]) => `<button type="button" data-trk="${k}"><b>${t.name}</b><small>${t.job.split(' · ').map(x => `<i>${x}</i>`).join('')}</small></button>`).join('')}</div></div>`; };
@@ -191,6 +191,7 @@ const CTYPE = { b: '전공기초', c: '전공핵심', a: '전공심화' };
 // 긴 과목명은 원본 이미지처럼 뜻이 끊기는 자리에서 줄바꿈 (숫자 = 앞 줄 글자 수)
 const CBR = { '일반물리학실험1': 5, '기계공학입문설계': 4, '고체역학응용설계': 4, '열역학응용설계': 3, '유체역학응용설계': 4, '공학설계및응용': 4, '공학설계및응용2': 4, '컴퓨터지원설계': 3,
   '계측시스템설계및응용': 5, '기계가공과공정설계': 5, '기계캡스톤디자인1': 5, '기계캡스톤디자인2': 5, '기계캡스톤디자인3': 5, '응용유한요소해석': 4, '기계융합제조공정설계': 6, '응용기계시스템설계': 4 };
+Object.assign(CBR, { '기계공학개론': 4, '미분적분학1': 5, '미분적분학2': 5, '기계재료설계': 4, '기계계측공학': 4, '기계제작공정': 4, '기계공작실습': 4, '기계가공실습': 4, '기계진동학': 2, '열시스템설계': 4, '유체기계설계': 4, '기계공학특론': 4, '수송기계설계': 4, '융합기계설계': 4, '동력기계설계': 4, '설계방법론': 2, '탄성학설계': 3 });
 const cbr = n => CBR[n] && LANG !== 'en' ? n.slice(0, CBR[n]) + '<wbr>' + n.slice(CBR[n]) : n;   // 영어 화면은 과목명 통째로(번역되도록)
 const mapPage = () => `
   <div class="cl-seg seven" id="mtabs"><button class="on" data-t="">전체 보기</button>${Object.entries(CTRK).map(([k, v]) => `<button data-t="${k}">${v.name}</button>`).join('')}</div>
@@ -211,7 +212,6 @@ function drawArrows() {
   const G = grid.getBoundingClientRect(), cols = [...grid.querySelectorAll('.cm-col')];
   const C = cols.map(c => { const r = c.getBoundingClientRect(); return [r.left - G.left, r.right - G.left]; });
   const box = n => { const e = grid.querySelector(`.mc[data-n="${n}"]`), r = e.getBoundingClientRect(); return { col: cols.indexOf(e.parentNode), l: r.left - G.left, r: r.right - G.left, t: r.top - G.top, b: r.bottom - G.top, cy: (r.top + r.bottom) / 2 - G.top }; };
-  const gapX = (i, f) => i < 0 ? C[0][0] - 9 : C[i][1] + (C[i + 1][0] - C[i][1]) * f;       // i번째 열 오른쪽 여백 안의 세로 통로
   const round = pts => {          // 꺾이는 점마다 둥글게
     let d = `M${pts[0][0]} ${pts[0][1]}`;
     for (let i = 1; i < pts.length - 1; i++) {
@@ -223,17 +223,18 @@ function drawArrows() {
     const e = pts[pts.length - 1]; return d + `L${e[0]} ${e[1]}`;
   };
   let lines = '', heads = '';
+  // 선 끝(화살촉 뒤)까지 최소 8px 직선이 남도록 마지막 세로 통로를 도착 카드 기준으로 잡음 → 갈고리처럼 되꺾이는 일 없음
   for (let i = 0; i < T.list.length - 1; i++) {
-    const A = box(T.list[i]), B = box(T.list[i + 1]), ex = B.l - 8;      // 화살촉 길이만큼 앞에서 선을 끝냄
+    const A = box(T.list[i]), B = box(T.list[i + 1]), ex = B.l - 6, fin = ex - 9;
     let pts;
-    if (A.col === B.col) { const x = gapX(A.col - 1, .72), sy = A.b - 13;                       // 같은 학기: 카드 왼쪽 아래에서 나와 왼쪽 통로로 내려감
-      pts = [[A.l, sy], [x, sy], [x, B.cy], [ex, B.cy]]; }
-    else if (B.col === A.col + 1) { const x = gapX(A.col, .4);                                    // 바로 다음 학기
+    if (A.col === B.col) { const sy = A.b - 13;                                                    // 같은 학기: 카드 왼쪽 아래에서 나와 왼쪽 통로로 내려감
+      pts = [[A.l, sy], [fin, sy], [fin, B.cy], [ex, B.cy]]; }
+    else if (B.col === A.col + 1) { const x = Math.min(fin, (A.r + ex) / 2);                        // 바로 다음 학기
       pts = Math.abs(A.cy - B.cy) < 1 ? [[A.r, A.cy], [ex, B.cy]] : [[A.r, A.cy], [x, A.cy], [x, B.cy], [ex, B.cy]]; }
-    else { const x1 = gapX(A.col, .3), x2 = gapX(B.col - 1, .6), lane = A.cy <= B.cy ? B.t - 4 : B.b + 4;   // 학기를 건너뜀: 도착 과목 바로 위(아래) 가로 통로로
-      pts = [[A.r, A.cy], [x1, A.cy], [x1, lane], [x2, lane], [x2, B.cy], [ex, B.cy]]; }
+    else { const x1 = C[A.col][1] + 8, lane = A.cy <= B.cy ? B.t - 4 : B.b + 4;                   // 학기를 건너뜀: 도착 과목 바로 위(아래) 가로 통로로
+      pts = [[A.r, A.cy], [x1, A.cy], [x1, lane], [fin, lane], [fin, B.cy], [ex, B.cy]]; }
     lines += `<path d="${round(pts)}"/>`;
-    heads += `<path d="M${B.l - 2} ${B.cy}l-6.5 -3.8v7.6z"/>`;
+    heads += `<path d="M${B.l - 1} ${B.cy}l-6 -3.6v7.2z"/>`;
   }
   g.innerHTML = `<g class="line">${lines}</g><g class="head">${heads}</g>`;
 }

@@ -557,3 +557,11 @@ Object.assign(EN, { '다양한 산업에 필요한': 'For diverse industries, we
 Object.assign(EN, { '항공기': 'Aircraft', '배터리': 'Batteries', '발전소': 'Power plants', '에어컨': 'HVAC', '로켓': 'Rockets', '풍력발전': 'Wind power', '선박': 'Ships',
   '자율주행차': 'Self-driving cars', '드론': 'Drones', '방위산업': 'Defense', '이어지는 진로': 'Career paths', '추천 과목': 'Recommended courses' });
 Object.assign(EN, { '1학년 탐색부터 4학년 캡스톤까지,': 'From first-year exploration to senior capstone,', '기계공학 4년 로드맵': 'a four-year ME roadmap' });
+// 이수체계도 진로: 큰 산업 단위
+Object.assign(EN, { '모빌리티': 'Mobility', '에너지': 'Energy', '이차전지': 'Batteries', '플랜트': 'Plants', '조선해양': 'Shipbuilding & Offshore',
+  '재료와 구조물의 강도 · 변형 · 파손을 해석하고 설계합니다.': 'Analysis and design for strength, deformation and failure of materials and structures.',
+  '열역학과 열전달을 바탕으로 에너지 변환과 열관리 시스템을 다룹니다.': 'Energy conversion and thermal management systems built on thermodynamics and heat transfer.',
+  '유동 현상을 해석하고 펌프 · 터빈 같은 유체기계를 설계합니다.': 'Analysis of flow phenomena and design of fluid machinery such as pumps and turbines.',
+  '기계 시스템의 운동과 진동을 해석하고 제어기를 설계합니다.': 'Motion and vibration analysis of mechanical systems and controller design.',
+  'CAD와 설계 방법론으로 기계 시스템을 구상하고 구체화합니다.': 'Conceiving and detailing mechanical systems with CAD and design methodology.',
+  '소재 선정부터 가공 · 공정 설계까지 제조 기술 전반을 다룹니다.': 'Manufacturing technology from material selection to machining and process design.' });

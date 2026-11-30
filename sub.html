@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=306">
+<link rel="stylesheet" href="style.css?v=320">
 </head>
 <body>
 <div id="header"></div>
@@ -19,8 +19,8 @@
 <main class="wrap pg" id="content"></main>
 <div id="footer"></div>
 
-<script src="data.js?v=306"></script>
-<script src="common.js?v=306"></script>
+<script src="data.js?v=320"></script>
+<script src="common.js?v=320"></script>
 <script>
 // 내용 출처: 현행 mech.hanyang.ac.kr (학과소개 -26-, 인사말 -27, 연혁 -29, 방문안내 -31, 교과과정 -19/-14, 학생회 -23, 장학 -32/-33, 사업단 -13, 리서치프로파일 -30)
 const q = new URLSearchParams(location.search);
@@ -191,8 +191,13 @@ const CTYPE = { b: '전공기초', c: '전공핵심', a: '전공심화' };
 // 긴 과목명은 원본 이미지처럼 뜻이 끊기는 자리에서 줄바꿈 (숫자 = 앞 줄 글자 수)
 const CBR = { '일반물리학실험1': 5, '기계공학입문설계': 4, '고체역학응용설계': 4, '열역학응용설계': 3, '유체역학응용설계': 4, '공학설계및응용': 4, '공학설계및응용2': 4, '컴퓨터지원설계': 3,
   '계측시스템설계및응용': 5, '기계가공과공정설계': 5, '기계캡스톤디자인1': 5, '기계캡스톤디자인2': 5, '기계캡스톤디자인3': 5, '응용유한요소해석': 4, '기계융합제조공정설계': 6, '응용기계시스템설계': 4 };
-Object.assign(CBR, { '기계공학개론': 4, '미분적분학1': 5, '미분적분학2': 5, '기계재료설계': 4, '기계계측공학': 4, '기계제작공정': 4, '기계공작실습': 4, '기계가공실습': 4, '기계진동학': 2, '열시스템설계': 4, '유체기계설계': 4, '기계공학특론': 4, '수송기계설계': 4, '융합기계설계': 4, '동력기계설계': 4, '설계방법론': 2, '탄성학설계': 3 });
-const cbr = n => CBR[n] && LANG !== 'en' ? n.slice(0, CBR[n]) + '<wbr>' + n.slice(CBR[n]) : n;   // 영어 화면은 과목명 통째로(번역되도록)
+Object.assign(CBR, { '미분적분학1': 2, '미분적분학2': 2, '일반물리학1': 2, '일반물리학2': 2, '기계공학개론': 4, '기계재료설계': 4, '기계계측공학': 4, '기계제작공정': 4, '기계공작실습': 4, '기계가공실습': 4, '기계진동학': 2, '열시스템설계': 4, '유체기계설계': 4, '기계공학특론': 4, '수송기계설계': 4, '융합기계설계': 4, '동력기계설계': 4, '설계방법론': 2, '탄성학설계': 3 });
+const cbr = n => LANG === 'en' ? n : (CBR[n] ? n.slice(0, CBR[n]) + '<wbr>' + n.slice(CBR[n]) : n).replace(/(\D)(\d)$/, '$1⁠$2');   // 영어 화면은 과목명 통째로(번역되도록). 한글은 끝 숫자만 따로 줄 넘어가지 않게
+// 영어 과목명: 긴 단어에 보이지 않는 줄바꿈 자리(soft hyphen) → 칸이 좁을 때만 'Thermo-dynamics'처럼 단어 사이 뜻 단위로 끊김
+if (LANG === 'en') { const SH = { Introduction: 'Intro|duction', Introductory: 'Intro|ductory', Mechanical: 'Mechan|ical', Engineering: 'Engi|neering', Mathematics: 'Mathe|matics', Thermodynamics: 'Thermo|dynamics',
+    Measurement: 'Measure|ment', Application: 'Appli|cation', Manufacturing: 'Manu|facturing', Methodology: 'Method|ology', Elasticity: 'Elas|ticity', Machinery: 'Machin|ery', Convergent: 'Conver|gent', Chemistry: 'Chem|istry', Vibration: 'Vibra|tion' };
+  EN['기계융합제조공정설계'] = 'Convergent Mfg. Process Design';   // 표 칸에 4줄로 들어가게 줄임말
+  CMAP.forEach(c => c[3].forEach(([n]) => { if (EN[n]) EN[n] = EN[n].replace(/\w+/g, w => SH[w] ? SH[w].replace('|', '\u00AD') : w); })); }
 const mapPage = () => `
   <div class="cl-seg seven" id="mtabs"><button class="on" data-t="">전체 보기</button>${Object.entries(CTRK).map(([k, v]) => `<button data-t="${k}">${v.name}</button>`).join('')}</div>
   <div class="cm-info" id="minfo">${cmAll()}</div>

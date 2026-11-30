@@ -256,7 +256,7 @@ if (LANG === 'en') {
     translateNode(document.body);
     document.title = document.title.replace('기계공학과 개편 데모', 'Mechanical Engineering · Demo');
     new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
-      if (n.nodeType === 1) translateNode(n); else if (n.nodeType === 3) translateNode(n.parentElement);
+      if (n.nodeType === 1) translateNode(n); else if (n.nodeType === 3 && n.parentElement) translateNode(n.parentElement);   // 이미 지워진 글자 조각은 건너뜀
     }))).observe(document.body, { childList: true, subtree: true });
   });
 }

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퀵 메뉴 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --primary: #0E4A84; --ink: #141A24; --ink-3: #7C8998; --line: #E3E8EF; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Pretendard Variable", Pretendard, sans-serif; background: #fff; color: var(--ink); padding: 28px 20px 40px; }
+  h1 { font-size: 26px; text-align: center; letter-spacing: -.6px; }
+  .sub { margin: 8px 0 30px; text-align: center; font-size: 15.5px; color: #5E6C7C; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 1080px; margin: 0 auto; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .opt { border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 20px; }
+  .opt h3 { font-size: 18px; letter-spacing: -.4px; color: var(--primary); }
+  .opt p { margin: 4px 0 14px; font-size: 14px; line-height: 1.55; color: #5E6C7C; word-break: keep-all; min-height: 44px; }
+  /* 실제 화면처럼: 회색 바탕 + 왼쪽에 본문 카드, 오른쪽에 퀵 메뉴 */
+  .stage { position: relative; display: flex; align-items: center; justify-content: flex-end; height: 350px; padding-right: 16px; background: #F3F4F6; border-radius: 12px; overflow: hidden; }
+  .stage::before { content: ''; position: absolute; left: 14px; top: 14px; bottom: 14px; right: 132px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+  .stage.edge { padding-right: 0; }
+  .stage.edge::before { right: 96px; }
+  a, button { font: inherit; color: inherit; text-decoration: none; cursor: pointer; }
+  button { border: 0; background: none; }
+
+  /* 공통: 글은 항상 가운데 */
+  .q { position: relative; text-align: center; }
+  .q b { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -.5px; line-height: 1.4; transition: color .18s; }
+  .q a:hover b { color: var(--primary); }
+  .card { width: 96px; background: #fff; border: 1px solid #DDE4EC; border-radius: 20px; box-shadow: 0 22px 44px -26px rgba(14,40,80,.5), 0 2px 8px rgba(14,40,80,.06); overflow: hidden; }
+  .card > * { position: relative; display: block; width: 100%; }
+  .card > * + *::before { content: ''; position: absolute; top: 0; left: 20px; right: 20px; height: 1px; background: #E3E9F0; }
+  .top { display: flex !important; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0 15px; font-size: 10.5px; font-weight: 800; letter-spacing: 1.6px; color: #8794A3; }
+  .top i { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #C9D3DE; border-radius: 50%; font-style: normal; font-size: 14px; font-weight: 800; color: var(--primary); transition: transform .18s, border-color .18s; }
+  .top:hover { color: var(--primary); } .top:hover i { transform: translateY(-2px); border-color: var(--primary); }
+
+  /* A: 캡슐 + 화살표는 글 아래 가운데 */
+  .A .card::before { content: ''; display: block; width: 20px; height: 3px; margin: 13px auto 0; border-radius: 3px; background: var(--primary); }
+  .A a { padding: 15px 6px 13px; }
+  .A a i { display: block; margin-top: 5px; font-style: normal; font-size: 15px; font-weight: 800; line-height: 1; color: var(--primary); transition: transform .18s; }
+  .A a:hover i { transform: translateX(3px); }
+
+  /* B: 캡슐 + 작은 분류 글씨 (화살표 없음) */
+  .B a { padding: 16px 6px 16px; }
+  .B a small { display: block; margin-bottom: 5px; font-size: 11.5px; font-weight: 800; letter-spacing: .6px; color: var(--primary); }
+
+  /* C: 캡슐 + 글 아래 짧은 파란 밑줄 (화살표 없음) */
+  .C a { padding: 17px 6px 15px; }
+  .C a::after { content: ''; display: block; width: 18px; height: 2px; margin: 9px auto 0; border-radius: 2px; background: var(--primary); transition: width .18s; }
+  .C a:hover::after { width: 34px; }
+  .C .card > * + *::before { display: none; }
+  .C .top { padding-top: 6px; }
+
+  /* D: 동그란 버튼 세 개 */
+  .D .q { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .D a { display: grid; place-items: center; width: 88px; height: 88px; background: #fff; border: 1px solid #D5DDE7; border-radius: 50%; box-shadow: 0 14px 26px -18px rgba(14,40,80,.55); transition: border-color .18s, transform .18s; }
+  .D a b { font-size: 14.5px; line-height: 1.35; }
+  .D a:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .D .top { width: 54px; height: 54px; padding: 0; justify-content: center; gap: 1px; background: #fff; border: 1px solid #D5DDE7; border-radius: 50%; box-shadow: 0 14px 26px -18px rgba(14,40,80,.55); font-size: 9.5px; letter-spacing: 1px; }
+  .D .top i { width: auto; height: auto; border: 0; font-size: 13px; }
+
+  /* E: 따로 떨어진 카드 (칸마다 테두리) */
+  .E .q { display: flex; flex-direction: column; gap: 8px; width: 96px; }
+  .E a, .E .top { background: #fff; border: 1px solid #D5DDE7; border-radius: 14px; box-shadow: 0 14px 26px -20px rgba(14,40,80,.55); transition: border-color .18s; }
+  .E a { padding: 14px 6px 12px; }
+  .E a i { display: block; margin-top: 4px; font-style: normal; font-size: 14.5px; font-weight: 800; line-height: 1; color: var(--primary); transition: transform .18s; }
+  .E a:hover { border-color: var(--primary); } .E a:hover i { transform: translateX(3px); }
+  .E .top { flex-direction: row; justify-content: center; gap: 6px; padding: 10px 0; }
+  .E .top i { width: auto; height: auto; border: 0; }
+
+  /* F: 벽에 붙은 얇은 세로 탭 (세로 글씨, 본문을 가리지 않음) */
+  .F .q { display: flex; flex-direction: column; width: 46px; background: #fff; border: 1px solid #D5DDE7; border-right: 0; border-radius: 14px 0 0 14px; box-shadow: -10px 18px 30px -22px rgba(14,40,80,.5); overflow: hidden; }
+  .F a { display: flex; align-items: center; justify-content: center; padding: 14px 0; }
+  .F a b { writing-mode: vertical-rl; font-size: 15px; letter-spacing: .5px; line-height: 1; }
+  .F a + a, .F .top { border-top: 1px solid #E3E9F0; }
+  .F .top { padding: 11px 0 12px; gap: 3px; font-size: 9.5px; letter-spacing: .8px; }
+  .F .top i { width: auto; height: auto; border: 0; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1>퀵 메뉴 시안</h1>
+  <p class="sub">모든 글씨는 가운데 정렬입니다. 마음에 드는 안의 알파벳을 알려 주세요. (마우스를 올리면 움직임도 볼 수 있습니다)</p>
+  <div class="grid">
+    <div class="opt A"><h3>A안 · 캡슐 + 아래 화살표</h3><p>지금 디자인에서 화살표를 글 아래 가운데로 내린 안입니다.</p>
+      <div class="stage"><nav class="q card"><a href="#"><b>전공이수<br>체계도</b><i>→</i></a><a href="#"><b>대학원<br>장학</b><i>→</i></a><button class="top"><i>↑</i>TOP</button></nav></div></div>
+    <div class="opt B"><h3>B안 · 캡슐 + 분류 글씨</h3><p>화살표를 없애고, 위에 작은 파란 글씨로 학부 · 대학원을 구분합니다.</p>
+      <div class="stage"><nav class="q card"><a href="#"><small>학부</small><b>전공이수<br>체계도</b></a><a href="#"><small>대학원</small><b>장학<br>안내</b></a><button class="top"><i>↑</i>TOP</button></nav></div></div>
+    <div class="opt C"><h3>C안 · 캡슐 + 짧은 밑줄</h3><p>화살표와 구분선 없이, 글 아래 짧은 파란 밑줄만 둡니다. 가장 단순합니다.</p>
+      <div class="stage"><nav class="q card"><a href="#"><b>전공이수<br>체계도</b></a><a href="#"><b>대학원<br>장학</b></a><button class="top"><i>↑</i>TOP</button></nav></div></div>
+    <div class="opt D"><h3>D안 · 동그란 버튼</h3><p>항목마다 따로 떨어진 동그란 흰 버튼입니다. 부드러운 인상입니다.</p>
+      <div class="stage"><nav class="q"><a href="#"><b>전공이수<br>체계도</b></a><a href="#"><b>대학원<br>장학</b></a><button class="top"><i>↑</i>TOP</button></nav></div></div>
+    <div class="opt E"><h3>E안 · 떨어진 카드</h3><p>항목마다 둥근 네모 카드로 나누고, 화살표는 글 아래 가운데에 둡니다.</p>
+      <div class="stage"><nav class="q"><a href="#"><b>전공이수<br>체계도</b><i>→</i></a><a href="#"><b>대학원<br>장학</b><i>→</i></a><button class="top"><i>↑</i>TOP</button></nav></div></div>
+    <div class="opt F"><h3>F안 · 얇은 세로 탭</h3><p>벽에 붙은 얇은 탭에 세로 글씨로 넣습니다. 폭이 절반이라 본문을 가리지 않습니다.</p>
+      <div class="stage edge"><nav class="q"><a href="#"><b>전공이수체계도</b></a><a href="#"><b>대학원 장학</b></a><button class="top"><i>↑</i>TOP</button></nav></div></div>
+  </div>
+</body>
+</html>

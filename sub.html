@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=329">
+<link rel="stylesheet" href="style.css?v=330">
 </head>
 <body>
 <div id="header"></div>
@@ -19,8 +19,8 @@
 <main class="wrap pg" id="content"></main>
 <div id="footer"></div>
 
-<script src="data.js?v=329"></script>
-<script src="common.js?v=329"></script>
+<script src="data.js?v=330"></script>
+<script src="common.js?v=330"></script>
 <script>
 // 내용 출처: 현행 mech.hanyang.ac.kr (학과소개 -26-, 인사말 -27, 연혁 -29, 방문안내 -31, 교과과정 -19/-14, 학생회 -23, 장학 -32/-33, 사업단 -13, 리서치프로파일 -30)
 const q = new URLSearchParams(location.search);
@@ -182,13 +182,11 @@ const CTRK = {
     list: ['기계재료설계', '기계공작실습', '기계가공과공정설계', '기계가공실습', '기계융합제조공정설계'] },
 };
 Object.keys(CTRK).forEach(k => CTRK[k].name = GROUPS.find(g => g.id === k).name);
-// 전체 보기 맨 위: 다양한 산업(진로)에 필요한 6대 분야를 체계적으로 배운다는 안내 (진로는 위 CTRK의 것을 모아 중복만 뺌)
 // 홈 '하나의 전공, 8개 산업으로'와 같은 8개 산업 (순서도 같음)
 const IND8 = ['자동차', '반도체', '인공지능', '항공우주', '원자력', '국방', '로봇', '바이오'];
-const cmAll = () => {   // 전체 보기: 진로 나열은 빼고(산만함) 8개 산업 키워드 + 분야별 카드
-  return `<div class="cm-head"><b><em>8대 산업</em>에 필요한 기계공학을 체계적으로 배웁니다</b><p>고체 · 열 · 유체 · 동역학에 설계 · 생산까지, 1학년부터 4학년까지 단계별로 익힙니다.</p>
-      <ul class="cm-ind">${IND8.map(x => `<li>${x}</li>`).join('')}</ul></div>
-    <div class="cm-all"><span>분야별 진로</span><div>${Object.entries(CTRK).map(([k, t]) => `<button type="button" data-trk="${k}"><b>${t.name}</b><small>${t.job.split(' · ').map(x => `<i>${x}</i>`).join('')}${t.rel.split(' · ').map(x => `<i class="rel">${x}</i>`).join('')}</small></button>`).join('')}</div></div>`; };
+const cmAll = () =>   // 전체 보기: 제목 + 8개 산업 키워드만 (설명 문장 · 분야별 진로 카드는 뺌)
+  `<div class="cm-head"><b><em>8대 산업</em>에 필요한 기계공학을 체계적으로 배웁니다</b>
+      <ul class="cm-ind">${IND8.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
 const CTYPE = { b: '전공기초', c: '전공핵심', a: '전공심화' };
 // 긴 과목명은 원본 이미지처럼 뜻이 끊기는 자리에서 줄바꿈 (숫자 = 앞 줄 글자 수)
 const CBR = { '일반물리학실험1': 5, '기계공학입문설계': 4, '고체역학응용설계': 4, '열역학응용설계': 3, '유체역학응용설계': 4, '공학설계및응용': 4, '공학설계및응용2': 4, '컴퓨터지원설계': 3,

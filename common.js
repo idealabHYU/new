@@ -110,8 +110,8 @@ function renderHeader(active) {
 function renderFooter() {
   // 화면 오른쪽 가장자리 가운데에 늘 붙어 있는 퀵 메뉴 (대학 사이트들의 오른쪽 퀵 메뉴 방식): 전공이수체계도 · 대학원 장학 · 맨 위로
   if (!document.querySelector('.fab')) document.body.insertAdjacentHTML('beforeend', `<nav class="fab" aria-label="바로가기">
-    <a href="sub.html?m=2&s=1" title="4년 전공 흐름 한눈에"><small>학부</small><b>전공이수<br>체계도</b></a>
-    <a href="sub.html?m=3&s=5" title="대학원을 고민한다면"><small>대학원</small><b>장학<br>안내</b></a>
+    <a href="sub.html?m=2&s=1"><small>학부</small><b>전공이수<br>체계도</b></a>
+    <a href="sub.html?m=3&s=5"><small>대학원</small><b>장학<br>안내</b></a>
     <button type="button" class="fab-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' })" aria-label="맨 위로">TOP<i>↑</i></button></nav>`);
   // 홈 첫 화면에는 같은 버튼이 이미 있으므로, 첫 화면을 지나 내려온 뒤부터 보이게 함 (스크롤 이벤트 없이 화면 진입 감지만 사용)
   const fab = document.querySelector('.fab'), hero = document.querySelector('.hero');

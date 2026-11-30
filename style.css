@@ -3630,3 +3630,8 @@ html[lang="en"] .fab a b { font-size: 15.5px; }
 @media (max-width: 900px) { .cm-ind { gap: 6px; } .cm-ind li { padding: 7px 12px; font-size: 14.5px; } }
 /* v329 분야 화면: '이어지는 진로' 제거 → 추천 과목이 제목 아래 굵은 선 바로 다음에 */
 .cm-head + .cm-path { margin-top: 24px; padding-top: 22px; border-top: 2px solid var(--ink); }
+/* v331 퀵바: 마우스를 올리면 글씨가 아주 살짝 커짐 */
+.fab a small, .fab a b { transition: transform .2s ease, color .2s ease; }
+.fab a:hover small, .fab a:hover b, .fab a:focus-visible small, .fab a:focus-visible b { transform: scale(1.06); }
+.fab a:hover b { color: var(--primary); }
+@media (hover: none) { .fab a:hover small, .fab a:hover b { transform: none; } }

@@ -535,3 +535,5 @@ Object.assign(EN, {
 Object.assign(EN, { '학생회실': 'Student Council Room', '제1공학관 123호': 'Engineering Building 1, Room 123' });
 // 교수진 분야 이름 (고체 및 구조 등)
 Object.assign(EN, {"고체 및 구조": "Solids & Structures", "열 및 에너지": "Thermal & Energy", "유체 및 유체기계": "Fluids & Fluid Machinery", "동역학 및 제어": "Dynamics & Control", "설계 및 시스템": "Design & Systems", "생산 및 제조": "Manufacturing"});
+// 연구실 표에서 두 글자 이름은 띄어 씀(류 근)
+Object.assign(EN, { '류 근': 'Keun Ryu' });

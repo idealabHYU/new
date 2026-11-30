@@ -3305,3 +3305,6 @@ html[lang="en"] .pf-name b { white-space: normal; }
 /* v245 교수진 분야 이름이 길어짐(고체 및 구조 등) → 영어는 버튼 안에서 두 줄 허용 */
 html[lang="en"] .lnb-main .filters button { align-items: center; height: auto; min-height: 46px; padding: 6px 10px; line-height: 1.25; }
 html[lang="en"] .lnb-main .filters button b { white-space: normal; text-align: center; }
+
+/* v247 학생활동: 왼쪽 칸에 단체 이름 → 오른쪽 첫 문단 위 여백 없애 이름과 첫 줄 높이 맞춤 */
+.cl-dl dd > .cl-para:first-child { margin-top: 0; }

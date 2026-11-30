@@ -547,3 +547,5 @@ Object.assign(EN, { '류 근': 'Keun Ryu' });
 Object.assign(EN, { '제5공학관': 'Eng. Bldg. 5', '크게 보기 ↗': 'View larger ↗' });
 Object.assign(EN, { '기계 설계': 'Mechanical Design' });
 Object.assign(EN, { '전공이수': 'Course ', '체계도': 'Roadmap' });
+// 전공이수체계도 전체 보기 안내
+Object.assign(EN, { '4대 역학을': 'We teach', '모두': 'all four', '배웁니다': 'core mechanics', '고체 · 열 · 유체 · 동역학을 2학년에 모두 익히고, 어느 산업으로든 나아갑니다.': 'Students learn solid, thermal, fluid and dynamics in year 2, opening a path to any industry.', '역학별 진로': 'Careers by field' });

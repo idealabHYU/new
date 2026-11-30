@@ -3441,3 +3441,48 @@ body.open .gnb .menu .drop a.m-hl:hover u { transform: none; }
   .fab a b { display: block; }
   .fab a i { display: block; margin: 5px 0 0; vertical-align: 0; }
 }
+
+/* ===== v285: 전공이수체계도 전체 보기 맨 위 — 4대 역학을 모두 배우고 넓은 진로로 이어진다는 안내 ===== */
+.cm-head b em { font-style: normal; color: var(--primary); }
+.cm-all { display: grid; grid-template-columns: 132px 1fr; align-items: start; gap: 0 12px; padding: 22px 0 0; }
+.cm-all > span { padding-top: 2px; font-size: 15.5px; font-weight: 800; color: #0E4A84; letter-spacing: -.2px; }
+.cm-all > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.cm-all button { display: block; padding: 0 16px; border: 0; border-left: 1px solid var(--line); background: none; font: inherit; text-align: left; cursor: pointer; }
+.cm-all button:first-child { padding-left: 0; border-left: 0; }
+.cm-all button b { display: inline-block; font-size: 18px; font-weight: 800; letter-spacing: -.4px; color: var(--ink); transition: color .18s; }
+.cm-all button b::after { content: '\2192'; display: inline-block; margin-left: 6px; font-weight: 700; color: var(--primary); transition: transform .18s; }
+.cm-all button:hover b { color: var(--primary); } .cm-all button:hover b::after { transform: translateX(3px); }
+.cm-all button small { display: block; margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.cm-all button small i { font-style: normal; white-space: nowrap; }
+.cm-all button small i:not(:last-child)::after { content: ' \00B7 '; color: #9AA7B5; }
+@media (max-width: 900px) {
+  .cm-all { grid-template-columns: 1fr; gap: 10px; }
+  .cm-all > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 0; }
+  .cm-all button:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .cm-all button b { font-size: 17px; } .cm-all button small { font-size: 14.5px; }
+}
+
+/* ===== v286: 퀵 메뉴 크기 키움 (디자인은 그대로) ===== */
+@media (min-width: 1101px) {
+  .fab { right: 16px; width: 116px; border-radius: 24px; }
+  .fab::before { width: 24px; height: 3px; margin-top: 16px; }
+  .fab a { padding: 19px 8px 16px; }
+  .fab a b { font-size: 18.5px; line-height: 1.4; }
+  .fab a i { margin-top: 7px; font-size: 17px; }
+  .fab a + a::before, .fab-top::before { left: 24px; right: 24px; }
+  .fab-top { padding: 17px 0 18px; gap: 7px; font-size: 12px; }
+  .fab-top i { width: 38px; height: 38px; font-size: 16px; }
+}
+@media (min-width: 1101px) and (max-width: 1440px) {
+  .fab { right: 6px; width: 102px; border-radius: 22px; }
+  .fab a { padding: 17px 6px 14px; }
+  .fab a b { font-size: 17px; }
+  .fab a i { font-size: 16px; }
+  .fab a + a::before, .fab-top::before { left: 20px; right: 20px; }
+  .fab-top { padding: 15px 0 16px; font-size: 11.5px; }
+  .fab-top i { width: 35px; height: 35px; font-size: 15px; }
+}
+@media (min-width: 1441px) { .fab { margin-top: -171px; } }
+@media (min-width: 1101px) and (max-width: 1440px) { .fab { right: 2px; width: 98px; margin-top: -158px; } }
+.cm-all button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+.cm-all button small i:not(:last-child)::after { content: '·'; margin: 0 5px; color: #9AA7B5; }

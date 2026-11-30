@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=284">
+<link rel="stylesheet" href="style.css?v=289">
 </head>
 <body>
 <div id="header"></div>
@@ -19,8 +19,8 @@
 <main class="wrap pg" id="content"></main>
 <div id="footer"></div>
 
-<script src="data.js?v=284"></script>
-<script src="common.js?v=284"></script>
+<script src="data.js?v=289"></script>
+<script src="common.js?v=289"></script>
 <script>
 // 내용 출처: 현행 mech.hanyang.ac.kr (학과소개 -26-, 인사말 -27, 연혁 -29, 방문안내 -31, 교과과정 -19/-14, 학생회 -23, 장학 -32/-33, 사업단 -13, 리서치프로파일 -30)
 const q = new URLSearchParams(location.search);
@@ -177,6 +177,11 @@ const CTRK = {
   dyn: { name: '동역학', one: '움직이는 물체의 운동과 진동, 그리고 제어를 다룹니다.', job: '로봇 · 자율주행차 · 드론 · 방위산업',
     list: ['정역학', '동역학', '기계계측공학', '계측시스템설계및응용', '기계진동학', '기계역학', '자동제어', '수송기계설계', '응용기계시스템설계'] },
 };
+// 전체 보기 맨 위: 네 역학을 모두 배우고, 그만큼 넓은 진로로 이어진다는 안내 (진로는 위 CTRK의 것을 모아 중복만 뺌)
+const cmAll = () => { const jobs = [...new Set(Object.values(CTRK).flatMap(t => t.job.split(' · ')).map(x => x.replace(' 장비', '')))];
+  return `<div class="cm-head"><b>4대 역학을 <em>모두</em> 배웁니다</b><p>고체 · 열 · 유체 · 동역학을 2학년에 모두 익히고, 어느 산업으로든 나아갑니다.</p></div>
+    <div class="cm-job"><span>이어지는 진로</span><ul>${jobs.map(x => `<li>${x}</li>`).join('')}</ul></div>
+    <div class="cm-all"><span>역학별 진로</span><div>${Object.entries(CTRK).map(([k, t]) => `<button type="button" data-trk="${k}"><b>${t.name}</b><small>${t.job.split(' · ').map(x => `<i>${x}</i>`).join('')}</small></button>`).join('')}</div></div>`; };
 const CTYPE = { b: '전공기초', c: '전공핵심', a: '전공심화' };
 // 긴 과목명은 원본 이미지처럼 뜻이 끊기는 자리에서 줄바꿈 (숫자 = 앞 줄 글자 수)
 const CBR = { '일반물리학실험1': 5, '기계공학입문설계': 4, '고체역학응용설계': 4, '열역학응용설계': 3, '유체역학응용설계': 4, '공학설계및응용': 4, '공학설계및응용2': 4, '컴퓨터지원설계': 3,
@@ -184,7 +189,7 @@ const CBR = { '일반물리학실험1': 5, '기계공학입문설계': 4, '고�
 const cbr = n => CBR[n] && LANG !== 'en' ? n.slice(0, CBR[n]) + '<wbr>' + n.slice(CBR[n]) : n;   // 영어 화면은 과목명 통째로(번역되도록)
 const mapPage = () => `
   <div class="cl-seg five" id="mtabs"><button class="on" data-t="">전체 보기</button>${Object.entries(CTRK).map(([k, v]) => `<button data-t="${k}">${v.name}</button>`).join('')}</div>
-  <div class="cm-info" id="minfo" hidden></div>
+  <div class="cm-info" id="minfo">${cmAll()}</div>
   <ul class="cm-legend"><li><i class="mc b"></i>전공기초</li><li><i class="mc c"></i>전공핵심</li><li><i class="mc a"></i>전공심화</li></ul>
   <div class="cm-scroll"><div class="cm" id="cmap">
     <div class="cm-years">${[1, 2, 3, 4].map(y => `<b>${y}학년</b>`).join('')}</div>
@@ -234,10 +239,9 @@ function setTrack(k) {
   const T = CTRK[CUR_TRK];
   m.classList.toggle('trk', !!T);
   m.querySelectorAll('.mc').forEach(c => c.classList.toggle('on', !!T && T.list.includes(c.dataset.n)));
-  info.hidden = !T;
   info.innerHTML = T ? `<div class="cm-head"><b>${T.name}</b><p>${T.one}</p></div>
     <div class="cm-job"><span>이어지는 진로</span><ul>${T.job.split(' · ').map(x => `<li>${x}</li>`).join('')}</ul></div>
-    <div class="cm-path"><span>추천 과목</span><ol>${T.list.map(n => `<li>${n}</li>`).join('')}</ol></div>` : '';
+    <div class="cm-path"><span>추천 과목</span><ol>${T.list.map(n => `<li>${n}</li>`).join('')}</ol></div>` : cmAll();
   requestAnimationFrame(drawArrows);
 }
 let cmRz; addEventListener('resize', () => { clearTimeout(cmRz); cmRz = setTimeout(drawArrows, 150); });
@@ -376,7 +380,7 @@ const content = document.getElementById('content');
 content.innerHTML = PAGES[`${m}-${s}`] || empty('준비 중인 페이지입니다.');
 
 // 학년 탭 (내용이 바뀌어도 동작하도록 위임)
-document.addEventListener('click', e => { const b = e.target.closest('#mtabs button'); if (b) setTrack(b.dataset.t); });
+document.addEventListener('click', e => { const b = e.target.closest('#mtabs button'); if (b) setTrack(b.dataset.t); const t = e.target.closest('.cm-all [data-trk]'); if (t) setTrack(t.dataset.trk); });
 document.addEventListener('click', e => {
   const b = e.target.closest('#ytabs button'); if (!b) return;
   b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));

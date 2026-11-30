@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=255">
+<link rel="stylesheet" href="style.css?v=260">
 </head>
 <body>
 <div id="header"></div>
@@ -19,8 +19,8 @@
 <main class="wrap pg" id="content"></main>
 <div id="footer"></div>
 
-<script src="data.js?v=255"></script>
-<script src="common.js?v=255"></script>
+<script src="data.js?v=260"></script>
+<script src="common.js?v=260"></script>
 <script>
 // 내용 출처: 현행 mech.hanyang.ac.kr (학과소개 -26-, 인사말 -27, 연혁 -29, 방문안내 -31, 교과과정 -19/-14, 학생회 -23, 장학 -32/-33, 사업단 -13, 리서치프로파일 -30)
 const q = new URLSearchParams(location.search);
@@ -33,7 +33,7 @@ function paintHead() {
   document.title = `${menu.subs[s][0]} · 기계공학과 홈페이지 Demo`;
   document.getElementById('crumb').textContent = `홈 › ${menu.name} › ${menu.subs[s][0]}`;
   document.getElementById('ptitle').textContent = menu.subs[s][0];
-  document.getElementById('subtabs').innerHTML = menu.subs.map(([n], k) => `<a href="${subHref(m, k)}" class="${k === s ? 'on' : ''}">${n}</a>`).join('');
+  document.getElementById('subtabs').innerHTML = menu.subs.map(([n], k) => `<a href="${subHref(m, k)}"${extA(subHref(m, k))} class="${k === s ? 'on' : ''}">${n}${extI(subHref(m, k))}</a>`).join('');
 }
 paintHead();
 
@@ -140,8 +140,8 @@ const LABINFO = {
   '김영득': ['Energy and Environmental Engineering Laboratory', '329', 'http://eee.hanyang.ac.kr/'],
   '윤종헌': ['Computational Hybrid Analysis of Materials Processing Laboratory', '221', 'http://champ.hanyang.ac.kr/'],
   '이원철': ['NanoBio Mechanical Systems Laboratory', '217', 'https://sites.google.com/site/nanobiohanyang/'],
-  '김남욱': ['Machine Dynamics Laboratory', '208', 'https://sites.google.com/view/mdlhyu/'],
-  '홍석준': ['Optical Nanoprocessing Laboratory', '221-1', 'https://sites.google.com/site/onlhanyang/'],
+  '김남욱': ['Machine Dynamics Laboratory', '225', 'https://sites.google.com/view/mdlhyu/'],
+  '홍석준': ['Optical Nanoprocessing Laboratory', '217', 'https://sites.google.com/site/onlhanyang/'],
   '오준호': ['Bio-inspired Energy and Thermal Transport Engineering Research Laboratory', '502', 'https://better.hanyang.ac.kr/'],
   '김호준': ['Chaotic Systems and Plasma Physics Laboratory', '205-1', 'http://csppl.hanyang.ac.kr/'],
   '김진용': ['Renewable Engine Analysis Laboratory', '427', 'https://real.hanyang.ac.kr/'],
@@ -357,7 +357,7 @@ const PAGES = {
     ${LINKS(link('일반대학원 장학 내규', 'http://www.grad.hanyang.ac.kr/board/data.php?ptype=view&idx=9669&page=1&code=data&category=121', '2022.5.19. 공포 · 2023학년도 전기 신입생부터 적용'), link('대학원 행정 문의', 'tel:031-400-5116', '031-400-5116'))}`,
 
   '4-0': `<table class="cl-table labs"><thead><tr><th>연구실</th><th>지도교수</th><th class="c">위치</th><th class="c">홈페이지</th></tr></thead><tbody>${FACULTY.map(f => { const [en, room, web] = LABINFO[f.name] || ['', '', '']; const url = f.lab || web;
-      return `<tr><td><b>${f.labName}</b><small>${en || f.labEn || ''}</small></td><td>${f.name.length === 2 ? f.name[0] + ' ' + f.name[1] : f.name}</td><td class="c"><div class="lroom2"><p><b>교수실</b><span>${f.office || '–'}</span></p><p><b>학생연구실</b><span>${room ? `5공학관 ${room}호` : '–'}</span></p></div></td>
+      return `<tr><td><b>${f.labName}</b><small>${en || f.labEn || ''}</small></td><td>${f.name.length === 2 && LANG !== 'en' ? `<span class="nm2">${f.name}</span>` : f.name}</td><td class="c"><div class="lroom2"><p><b>교수실</b><span>${f.office || '–'}</span></p><p><b>학생연구실</b><span>${room ? `5공학관 ${room}호` : '–'}</span></p></div></td>
       <td class="c">${url ? `<a class="cl-ext" href="${url}" target="_blank" rel="noopener">바로가기 ↗</a>` : '<span class="cl-mute">준비중</span>'}</td></tr>`; }).join('')}</tbody></table>`,
   '4-1': `${TOP('BK21 FOUR', '4단계 BK21 <em>교육연구단</em>')}
     ${P('ERICA 소재부품융합 첨단제조장비 혁신인재 교육연구단 (2020년 선정, 소재 · 부품 · 장비 분야)')}

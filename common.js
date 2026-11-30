@@ -5,12 +5,15 @@ const HOVER = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const MENU = [
   { name: '소개',   subs: [['학과소개'], ['학과장 인사말'], ['교수진', 'faculty.html'], ['연혁'], ['방문안내']] },
   { name: '입학',   subs: [['학부'], ['대학원']] },
-  { name: '학부',   subs: [['교과과정'], ['전공이수체계도'], ['학사안내'], ['학생활동'], ['학사일정'], ['장학안내']] },
-  { name: '대학원', subs: [['교과과정'], ['학위취득 로드맵'], ['학사안내'], ['논문심사'], ['학사일정'], ['장학안내']] },
+  { name: '학부',   subs: [['교과과정'], ['전공이수체계도'], ['학사안내', 'https://ehaksa.hanyang.ac.kr'], ['학생활동'], ['학사일정'], ['장학안내', 'https://www.hanyang.ac.kr/web/www/esc']] },
+  { name: '대학원', subs: [['교과과정'], ['학위취득 로드맵'], ['학사안내', 'http://www.grad.hanyang.ac.kr/academics/enrollment.php'], ['논문심사', 'http://www.grad.hanyang.ac.kr/academics/report.php'], ['학사일정', 'http://www.grad.hanyang.ac.kr/academics/calendar.php'], ['장학안내']] },
   { name: '연구',   subs: [['연구실'], ['사업단'], ['리서치 프로파일']] },
   { name: '게시판', subs: [['공지사항', 'board.html?c=공지'], ['뉴스', 'news.html'], ['취업정보', 'board.html?c=취업'], ['갤러리'], ['자료실'], ['행사일정']] },
 ];
 const subHref = (m, s) => MENU[m].subs[s][1] || `sub.html?m=${m}&s=${s}`;
+// 학교·대학원 사이트에서 안내하는 메뉴는 누르면 그 사이트로 바로 (새 탭)
+const extA = h => /^https?:/.test(h) ? ' target="_blank" rel="noopener" data-ext' : '';
+const extI = h => /^https?:/.test(h) ? '<i class="m-ext" aria-hidden="true">↗</i>' : '';
 
 // 펼침 메뉴에서 따로 강조할 두 항목 (홈 하단 두 갈래 안내와 같은 내용)
 const HOT = { 2: '<li><a class="hot" href="sub.html?m=1&s=0">전공 가이드 <span>→</span></a></li>', 3: '<li><a class="hot hot2" href="sub.html?m=3&s=5">대학원·장학 <span>→</span></a></li>' };
@@ -39,7 +42,7 @@ function setupLNB(active) {
   else {
     const here = location.pathname.split('/').pop() || 'index.html';
     const nav = document.createElement('nav'); nav.className = 'subtabs lnb-nav';
-    nav.innerHTML = MENU[mi].subs.map(([n], si) => { const h = subHref(mi, si); const u = new URL(h, location.href), cur = new URLSearchParams(location.search); const on = u.pathname.split('/').pop() === here && here !== 'sub.html' && (!u.searchParams.get('c') || u.searchParams.get('c') === cur.get('c')); return `<a href="${h}" class="${on ? 'on' : ''}">${n}</a>`; }).join('');
+    nav.innerHTML = MENU[mi].subs.map(([n], si) => { const h = subHref(mi, si); const u = new URL(h, location.href), cur = new URLSearchParams(location.search); const on = u.pathname.split('/').pop() === here && here !== 'sub.html' && (!u.searchParams.get('c') || u.searchParams.get('c') === cur.get('c')); return `<a href="${h}"${extA(h)} class="${on ? 'on' : ''}">${n}${extI(h)}</a>`; }).join('');
     aside.appendChild(nav);
     const pt = sh.querySelector('.subtabs');                 // 페이지 자체 탭(전임/명예교수 등)은 본문 위 작은 탭으로
     if (pt) { pt.classList.remove('subtabs'); pt.classList.add('ptabs'); main.prepend(pt); }
@@ -58,7 +61,7 @@ function renderHeader(active) {
   // 누를 때만 해당 메뉴의 하위 항목이 작게 열림
   const top = MENU.map((m, mi) => `<li>
     <button class="top ${m.name === active ? 'on' : ''}" aria-expanded="false">${m.name}</button>
-    <ul class="drop">${HOT[mi] || ''}${m.subs.map(([n], si) => `<li><a href="${subHref(mi, si)}">${n}</a></li>`).join('')}</ul></li>`).join('');
+    <ul class="drop">${HOT[mi] || ''}${m.subs.map(([n], si) => `<li><a href="${subHref(mi, si)}"${extA(subHref(mi, si))}>${n}${extI(subHref(mi, si))}</a></li>`).join('')}</ul></li>`).join('');
   document.getElementById('header').innerHTML = `
   <header class="gnb">
     <div class="wrap bar">

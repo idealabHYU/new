@@ -542,3 +542,4 @@ Object.assign(EN, {"고체 및 구조": "Solids & Structures", "열 및 에너�
 Object.assign(EN, { '류 근': 'Keun Ryu' });
 // 방문안내 지도 그림 위 글자
 Object.assign(EN, { '제5공학관': 'Eng. Bldg. 5', '크게 보기 ↗': 'View larger ↗' });
+Object.assign(EN, { '기계 설계': 'Mechanical Design' });

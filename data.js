@@ -38,7 +38,7 @@ const FACULTY = [
 // 교수진 묶음: 4대 역학 + 설계 + 생산 (2026-11-26 학과 지정). 교수진 페이지의 분류 버튼과 연구실 카드의 꼬리표에 사용.
 const GROUPS = [
   { id: 'solid', name: '고체 및 구조' }, { id: 'thermo', name: '열 및 에너지' }, { id: 'fluid', name: '유체 및 유체기계' },
-  { id: 'dyn', name: '동역학 및 제어' }, { id: 'design', name: '설계 및 시스템' }, { id: 'prod', name: '생산 및 제조' },
+  { id: 'dyn', name: '동역학 및 제어' }, { id: 'design', name: '기계 설계' }, { id: 'prod', name: '생산 및 제조' },
 ];
 const GROUP_OF = {
   '윤준용': 'fluid', '이성환': 'prod', '이도형': 'fluid', '오제훈': 'solid', '류근': 'design', '김영득': 'thermo', '윤종헌': 'prod',

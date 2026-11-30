@@ -3362,5 +3362,5 @@ html[lang="en"] .lnb-main .filters button b { white-space: normal; text-align: c
 .ed-top h2 { font-size: min(46px, 10.2cqi); letter-spacing: -.04em; }
 @media (max-width: 1279px) { .ed-top { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
 /* 학과소개 제목 글이 사진 아래쪽에 붙어 너무 내려와 보임 → 사진 위쪽에 맞춤 */
-.ed-top { align-items: start; }
-.ed-top > div:has(> h2) { padding-top: 8px; }
+.ed-top { align-items: center; }
+.ed-top > div:has(> h2) { padding-top: 0; }

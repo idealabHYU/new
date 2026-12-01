@@ -40,6 +40,16 @@ h1 { font-size: 37px; font-weight: 800; letter-spacing: -1.4px; line-height: 1.2
 .hint { font-size: 15px; color: var(--ink-3); }
 .memo { margin-top: 22px; padding: 4px 0 4px 16px; border-left: 3px solid var(--primary); font-size: 16px; line-height: 1.7; color: var(--ink-2); white-space: pre-wrap; }
 .memo b { display: block; font-size: 14px; color: var(--primary); }
+.h-list { font-size: 44px; letter-spacing: -1.8px; margin-bottom: 22px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 720px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.stats > div { display: flex; flex-direction: column; gap: 6px; padding: 20px 26px 18px; }
+.stats > div + div { border-left: 1px solid var(--line); }
+.stats span { font-size: 15.5px; font-weight: 800; color: var(--ink-2); }
+.stats b { font-size: 40px; font-weight: 800; letter-spacing: -1px; line-height: 1; color: var(--ink); }
+.stats small { display: none; }
+.stats .open b { color: var(--primary); }
+.stats .done b { color: #1B7A3E; }
+@media (max-width: 640px) { .h-list { font-size: 32px; margin-bottom: 16px; } .stats > div { padding: 14px 14px 12px; } .stats span { font-size: 13.5px; } .stats b { font-size: 30px; } }
 .lead { font-size: 17px; color: var(--ink-2); word-break: keep-all; }
 .go { display: inline-block; margin-top: 12px; font-size: 16px; color: var(--primary); font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 .go:hover { color: #0B3A6E; }
@@ -259,7 +269,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
   <!-- 4. 관리자: 목록 -->
   <div id="vList" hidden>
-    <div class="hero"><div class="wrap"><p class="eyebrow">관리자</p><h1>등록된 피드백</h1><p class="lead" id="count"></p></div></div>
+    <div class="hero"><div class="wrap"><p class="eyebrow">관리자</p><h1 class="h-list">피드백 요청 목록</h1><div class="stats" id="count"></div></div></div>
     <div class="wrap pane">
       <div class="bar"><div class="tabs" id="tabs"></div><select id="byWho" aria-label="교수별 보기"></select></div>
       <table class="fl">
@@ -297,7 +307,7 @@ const $ = id => document.getElementById(id);
 const store = s => ({ get: k => { try { return s().getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { v ? s().setItem(k, v) : s().removeItem(k); } catch (e) {} } });
 const LS = store(() => localStorage), SS = store(() => sessionStorage);
 const LIVE = typeof API_URL === 'string' && /^https:\/\/script\.google\.com\//.test(API_URL);
-let who = LS.get('fb-who'), code = LS.get('fb-code'), admin = SS.get('fb-admin'), items = [], tab = 'all', byWho = '', picked = [], mine = [], editing = null, draft = null;
+let who = LS.get('fb-who'), code = LS.get('fb-code'), admin = SS.get('fb-admin'), items = [], tab = 'open', byWho = '', picked = [], mine = [], editing = null, draft = null;
 
 // ---- 저장소와 주고받기 (미리보기 모드에서는 이 브라우저 안에서만 흉내)
 const mem = { items: [], files: {} };
@@ -563,7 +573,7 @@ function renderMine() {
 
 // ---- 관리자: 목록
 async function load() {
-  if ($('vList').hidden && $('vView').hidden) { show('vList'); $('count').textContent = '불러오는 중…'; }
+  if ($('vList').hidden && $('vView').hidden) { show('vList'); $('count').innerHTML = '<div><span>불러오는 중…</span></div>'; }
   say('listMsg', '불러오는 중…');
   try {
     const r = await api({ action: 'list' });
@@ -572,7 +582,7 @@ async function load() {
   } catch (e) { say('listMsg', '목록을 불러오지 못했습니다: ' + e.message, 'err'); }
   route();
 }
-const TABS = [['all', '전체', () => true], ['open', '접수', x => x.status !== '반영 완료'], ['done', '반영 완료', x => x.status === '반영 완료']];
+const TABS = [['open', '접수', x => x.status !== '반영 완료'], ['done', '반영 완료', x => x.status === '반영 완료']];
 const when = (t, full) => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}` + (full ? ` ${p(d.getHours())}:${p(d.getMinutes())}` : ''); };
 const flat = s => String(s || '').replace(/\s+/g, ' ').trim();
 const title = x => { const l = String(cOf(x)[0].text || '').split('\n').map(s => s.trim()).find(Boolean) || '(내용 없음)'; return l.length > 60 ? l.slice(0, 60) + '…' : l; };
@@ -584,7 +594,8 @@ const open = x => { location.hash = 'v=' + x.id; };
 function drawList() {
   show('vList');
   const nOpen = items.filter(x => x.status !== '반영 완료').length;
-  $('count').textContent = `총 ${items.length}건 · 접수 ${nOpen}건 · 반영 완료 ${items.length - nOpen}건`;
+  const cnt = $('count'); cnt.textContent = '';
+  [['총 요청', items.length, ''], ['접수', nOpen, 'open'], ['반영 완료', items.length - nOpen, 'done']].forEach(([l, n, c]) => { const d = el('div', c); d.append(el('span', '', l), el('b', '', String(n)), el('small', '', '건')); cnt.append(d); });
   const tb = $('tabs'); tb.textContent = '';
   TABS.forEach(([k, n, fn]) => { const b = el('button', k === tab ? 'on' : '', n); b.append(el('i', '', String(items.filter(fn).length))); b.onclick = () => { tab = k; drawList(); }; tb.append(b); });
   const names = [...new Set(items.map(x => x.who))].sort((a, b) => (PROFS.indexOf(a) + 1 || 99) - (PROFS.indexOf(b) + 1 || 99));

@@ -3640,3 +3640,7 @@ html[lang="en"] .fab a b { font-size: 15.5px; }
 .sc-k { display: block; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 22px; font-weight: 800; letter-spacing: -.5px; color: var(--ink); }
 .sc-h { margin-top: 16px; font-size: 36px; }
 @media (max-width: 600px) { .sc-k { font-size: 19px; padding-bottom: 12px; } .sc-h { margin-top: 12px; font-size: 30px; } }
+
+/* v336 교수진 카드 연구실·연구분야: 901~1279px에서 말줄임 대신 줄바꿈 */
+@media (min-width: 901px) and (max-width: 1279px) { .pf dd, .pf dd a { white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; } }
+@media (min-width: 901px) and (max-width: 1279px) { .fac2 { grid-template-columns: 1fr; } }

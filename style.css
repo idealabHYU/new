@@ -3635,3 +3635,8 @@ html[lang="en"] .fab a b { font-size: 15.5px; }
 .fab a:hover small, .fab a:hover b, .fab a:focus-visible small, .fab a:focus-visible b { transform: scale(1.06); }
 .fab a:hover b { color: var(--primary); }
 @media (hover: none) { .fab a:hover small, .fab a:hover b { transform: none; } }
+
+/* v334 장학 카드: 과정명 강조 (글씨 크기·색 + 얇은 구분선) */
+.sc-k { display: block; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 22px; font-weight: 800; letter-spacing: -.5px; color: var(--ink); }
+.sc-h { margin-top: 16px; font-size: 36px; }
+@media (max-width: 600px) { .sc-k { font-size: 19px; padding-bottom: 12px; } .sc-h { margin-top: 12px; font-size: 30px; } }

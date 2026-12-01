@@ -3647,3 +3647,4 @@ html[lang="en"] .fab a b { font-size: 15.5px; }
 
 /* v340 장학 필터: 자대생 / 타대생 두 개 */
 .cl-seg.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sc-f { margin-bottom: 32px; }

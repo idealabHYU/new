@@ -20,6 +20,7 @@ header.top { background: #fff; border-top: 3px solid var(--primary); border-bott
 header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
 .brand { display: flex; align-items: baseline; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: -.5px; }
 .brand span { color: var(--primary); }
+a.brand { color: var(--ink); text-decoration: none; }
 .brand small { font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--ink-3); }
 .me { display: flex; align-items: center; gap: 14px; font-size: 15.5px; color: var(--ink-2); }
 .me b { color: var(--ink); font-weight: 800; }
@@ -201,7 +202,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand"><span>기계공학과</span> 홈페이지 피드백 <small>한양대학교 ERICA</small></div>
+  <a class="brand" id="brand" href="./" title="처음 화면으로"><span>기계공학과</span> 홈페이지 피드백 <small>한양대학교 ERICA</small></a>
   <div class="me" id="meProf" hidden><span><b id="meName"></b> 교수님</span><button class="link" id="chg">이름 바꾸기</button></div>
   <div class="me" id="meAdm" hidden><b>관리자</b><button class="link" id="logout">나가기</button></div>
 </div></header>
@@ -352,6 +353,12 @@ function show(v) {
   if (v === 'vCode') $('codeIn').focus();
   if (v === 'vLogin') { $('loginIn').value = ''; say('loginMsg', '', 'err'); $('loginIn').focus(); }
 }
+// 상단 로고: 교수 = 피드백 쓰기 첫 화면, 관리자 = 피드백 요청 목록
+$('brand').onclick = e => {
+  e.preventDefault(); if (!$('vCode').hidden) return;
+  if (admin) { history.replaceState(null, '', location.pathname + location.search); items.length ? drawList() : load(); } else home();
+  window.scrollTo(0, 0);
+};
 function start() {
   $('siteLink').href = typeof SITE_URL === 'string' ? SITE_URL : '#';
   $('preview').hidden = LIVE;

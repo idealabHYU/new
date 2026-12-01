@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=332">
+<link rel="stylesheet" href="style.css?v=333">
 </head>
 <body>
 <div id="header"></div>
@@ -19,8 +19,8 @@
 <main class="wrap pg" id="content"></main>
 <div id="footer"></div>
 
-<script src="data.js?v=332"></script>
-<script src="common.js?v=332"></script>
+<script src="data.js?v=333"></script>
+<script src="common.js?v=333"></script>
 <script>
 // 내용 출처: 현행 mech.hanyang.ac.kr (학과소개 -26-, 인사말 -27, 연혁 -29, 방문안내 -31, 교과과정 -19/-14, 학생회 -23, 장학 -32/-33, 사업단 -13, 리서치프로파일 -30)
 const q = new URLSearchParams(location.search);
@@ -183,7 +183,7 @@ const CTRK = {
 };
 Object.keys(CTRK).forEach(k => CTRK[k].name = GROUPS.find(g => g.id === k).name);
 // 홈 '하나의 전공, 8개 산업으로'와 같은 8개 산업 (순서도 같음)
-const IND8 = ['자동차', '반도체', '인공지능', '항공우주', '원자력', '국방', '로봇', '바이오'];
+const IND8 = ['자동차', '반도체', '항공우주', '원자력', '국방', '로봇', '바이오', '인공지능'];
 const cmAll = () =>   // 전체 보기: 제목 + 8개 산업 키워드만 (설명 문장 · 분야별 진로 카드는 뺌)
   `<div class="cm-head"><b><em>8대 산업</em>에 필요한 기계공학을 체계적으로 배웁니다</b>
       <ul class="cm-ind">${IND8.map(x => `<li>${x}</li>`).join('')}</ul></div>`;

@@ -7,8 +7,8 @@ const FIELDS = [
   { id: 'mobility', name: '모빌리티·우주', phrase: '자율주행차와 로켓 엔진을 다룹니다', kw: '자율주행 · 로켓 터보펌프' },
   { id: 'energy',   name: '에너지·원자력', phrase: '배터리·수소·원자로를 연구합니다', kw: '배터리 · 수소 · 원자로' },
   { id: 'bio',      name: '바이오·의료',   phrase: '혈류와 세포를 기계로 풀어냅니다', kw: '혈류역학 · 미세유체' },
-  { id: 'ai',       name: '인공지능',       phrase: 'AI로 기계를 설계합니다',          kw: 'AI 설계 · 지능형 제조' },
   { id: 'mfg',      name: '제조·소재·구조', phrase: '3D 프린팅과 복합재를 만듭니다',   kw: '3D 프린팅 · 복합재' },
+  { id: 'ai',       name: '인공지능',       phrase: 'AI로 기계를 설계합니다',          kw: 'AI 설계 · 지능형 제조' },
 ];
 
 const PH = 'https://mech.hanyang.ac.kr/documents/11097699/';
@@ -85,8 +85,8 @@ const FIELD_IMG = {
   ai:       [U(PIC.aiBrain), U(PIC.aiChip)],      // 첫 화면: 두뇌 + 칩 (휴머노이드 얼굴 사진은 타 대학 사이트와 겹쳐 교체)
   mfg:      [U(PIC.lathe),   U(PIC.milling)],
 };
-// 홈 '8개 산업' 사진: 자동차 · 반도체 · 인공지능 · 항공우주 · 원자력 · 국방 · 로봇 · 바이오
-const SHOW_IMG = [PIC.carLine, PIC.wafers, PIC.aiChip, PIC.rocket2, PIC.plant, PIC.jet, PIC.robots, PIC.mri];
+// 홈 '8개 산업' 사진: 자동차 · 반도체 · 항공우주 · 원자력 · 국방 · 로봇 · 바이오 · 인공지능
+const SHOW_IMG = [PIC.carLine, PIC.wafers, PIC.rocket2, PIC.plant, PIC.jet, PIC.robots, PIC.mri, PIC.aiChip];
 // 연구실 대표 사진: 교수별 연구 키워드에 맞춘 사진 [id, 초점x, 초점y, 확대]. 어둡거나 추상적인 사진은 쓰지 않음
 const LAB_PIC = {
   '윤준용': ['1583030225577-329fe6cc80d6'],            // 소용돌이치는 물 — 유체역학 · 난류

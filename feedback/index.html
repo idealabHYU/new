@@ -119,6 +119,8 @@ table.fl { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .fl tbody tr:hover td.c-sum, .fl tbody tr:focus-visible td.c-sum { color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
 .fl tbody tr:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 .fl tbody tr.pend { cursor: default; opacity: .6; }
+.fl .c-st { width: 104px; text-align: center; }
+#formSt { margin-right: auto; align-self: center; } #formSt .st { display: block; }
 .fl td.empty { padding: 56px 0; text-align: center; color: var(--ink-3); cursor: default; background: none !important; border-right: 0; }
 .st { display: inline-block; padding: 3px 10px; border: 1.5px solid #AEBBC9; border-radius: 999px; font-size: 13px; font-weight: 800; color: var(--ink-2); background: #fff; white-space: nowrap; }
 .st.done { border-color: #1B7A3E; color: #1B7A3E; }
@@ -191,6 +193,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .cm-v .u { font-size: 14px; }
   .row .btn.sm { flex: 1 1 auto; }
   .fl td.c-sum { grid-column: 1 / -1; grid-row: 2; } .fl td.c-pg { grid-column: 1; grid-row: 3; } .fl td.c-dt { grid-column: 2; grid-row: 3; } .fl td.c-at { display: none; }
+  .fl.my td.c-st { grid-column: 2; grid-row: 1; text-align: right; }
   .fl.my td.c-pg { grid-row: 1; } .fl.my td.c-dt { grid-column: 1; text-align: left; }
   .pn li em { display: none; }
 }
@@ -243,7 +246,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <!-- 2. 교수님: 피드백 쓰기 · 수정 -->
   <div id="vMain" hidden><div class="wrap pane">
     <p class="note" id="preview" hidden style="margin:0 0 24px">미리보기 모드입니다. 아직 저장소가 연결되지 않아, 지금 쓰는 글과 사진은 이 브라우저에만 임시로 보이고 다른 분께는 전달되지 않습니다.</p>
-    <h2 id="formH" hidden>피드백 수정 <small id="formHs"></small></h2>
+    <h2 id="formH" hidden>피드백 수정 <span id="formSt"></span> <small id="formHs"></small></h2>
     <div id="cmts"></div>
     <button type="button" class="add-c" id="addC">+ 코멘트 추가</button>
     <div id="oldSec" hidden><label class="f">등록된 첨부 파일</label><ul class="files" id="oldFiles"></ul></div>
@@ -259,7 +262,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <div id="vMine" hidden><div class="wrap pane">
     <p class="hint" style="margin-bottom:14px">글을 누르면 내용을 확인하고 수정할 수 있습니다.</p>
     <table class="fl my" style="border-top:2px solid var(--ink)">
-      <thead><tr><th class="c-pg">페이지</th><th class="c-sum">내용</th><th class="c-at">첨부</th><th class="c-dt">등록 일자</th></tr></thead>
+      <thead><tr><th class="c-pg">페이지</th><th class="c-sum">내용</th><th class="c-at">첨부</th><th class="c-dt">등록 일자</th><th class="c-st">상태</th></tr></thead>
       <tbody id="myRows"></tbody>
     </table>
     <div class="row"><span class="msg" id="mineMsg"></span></div>
@@ -475,7 +478,7 @@ function leaveEdit() {
 function edit(x) {
   if (!editing) draft = { C, picked };
   editing = x; setForm(cOf(x), []);
-  $('formH').hidden = false; $('formHs').textContent = '등록 ' + when(x.at, true) + (x.edited ? ' · 수정 ' + when(x.edited, true) : '');
+  $('formH').hidden = false; $('formSt').replaceChildren(stEl(x)); $('formHs').textContent = '등록 ' + when(x.at, true) + (x.edited ? ' · 수정 ' + when(x.edited, true) : '');
   $('oldSec').hidden = !(x.files && x.files.length); fileList($('oldFiles'), x.files);
   const m = $('memoBox'); m.hidden = !x.memo; m.textContent = ''; if (x.memo) m.append(el('b', '', '담당자 답변'), document.createTextNode(x.memo));
   $('cancel').hidden = false; $('delMine').hidden = false; $('send').textContent = '수정 저장'; $('dropLab').textContent = '사진 · 파일 추가'; say('sendMsg', '');
@@ -559,10 +562,10 @@ async function loadMine(quiet) {
 function renderMine() {
   $('mineN').textContent = mine.length ? String(mine.length) : '';
   const tbody = $('myRows'); tbody.textContent = '';
-  if (!mine.length) { const tr = el('tr'), td = el('td', 'empty', '아직 등록하신 피드백이 없습니다.'); td.colSpan = 4; tr.append(td); tbody.append(tr); return; }
+  if (!mine.length) { const tr = el('tr'), td = el('td', 'empty', '아직 등록하신 피드백이 없습니다.'); td.colSpan = 5; tr.append(td); tbody.append(tr); return; }
   mine.forEach(x => {
     const tr = el('tr'); tr.tabIndex = 0;
-    tr.append(el('td', 'c-pg', pageLabel(x)), el('td', 'c-sum', sumOf(x)), el('td', 'c-at', x.files && x.files.length ? x.files.length + '개' : '–'), el('td', 'c-dt', x.pending ? '저장 중…' : when(x.at)));
+    tr.append(el('td', 'c-pg', pageLabel(x)), el('td', 'c-sum', sumOf(x)), el('td', 'c-at', x.files && x.files.length ? x.files.length + '개' : '–'), el('td', 'c-dt', x.pending ? '저장 중…' : when(x.at)), (() => { const td = el('td', 'c-st'); if (!x.pending) td.append(stEl(x)); return td; })());
     if (x.pending) tr.classList.add('pend');
     else { tr.onclick = () => edit(x); tr.onkeydown = e => { if (e.key === 'Enter') edit(x); }; }
     tbody.append(tr);

@@ -3729,9 +3729,3 @@ body:has(#fac) #filters { padding-top: 0; }
 .pf.has-lab .pf-go:hover i, .pf.has-lab .pf-go:focus-visible i { color: var(--primary); transform: translate(2px, -2px); }
 .pf-bio:hover, .pf-bio:focus-visible { background: #fff; border-color: var(--primary); }
 .pf-bio:hover i::before, .pf-bio:hover i::after, .pf-bio:focus-visible i::before, .pf-bio:focus-visible i::after { background: var(--primary); }
-
-/* v359 교수진 분야 필터 = 전공이수체계도 탭과 같은 모양 */
-.fac-seg { margin-bottom: 30px; }
-.fac-seg button { display: flex; align-items: center; justify-content: center; gap: 6px; }
-.fac-seg button i { margin: 0; font-style: normal; font-size: 14px; font-weight: 700; color: #8A97A6; }
-.fac-seg button.on i { color: var(--primary); }

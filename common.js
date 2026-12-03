@@ -574,3 +574,4 @@ Object.assign(EN, { '나노가공 · 초정밀가공 실시간감시': 'Nano mac
 Object.assign(EN, { '약력 보기': 'Biography', '약력': 'Biography', '오피스 / 연구실': 'Office / Lab', '주요 연구분야': 'Research areas', '닫기': 'Close' });
 Object.assign(EN, { '로봇 정밀 제어 · 로봇 매커니즘 설계': 'Precision robot control · Robot mechanism design' });
 Object.assign(EN, { '웹사이트': 'Website' });
+Object.assign(EN, { '기계설계 · 직접인쇄 · 혈류역학': 'Mechanical design · Direct printing · Hemodynamics' });

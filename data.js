@@ -16,7 +16,7 @@ const FACULTY = [
   { name: '윤준용', email: 'joyoon@hanyang.ac.kr', office: '5공학관 301호', pos: '교수',   kw: '전산유체역학 · 난류 제어',       fields: ['energy'],             lab: '', labName: '유체공학 연구실', labEn: 'Fluid Engineering Lab', room: '5공학관 333호', photo: PH + '0/article+%282%29.jpg/c39b0ae1-8197-ff41-af9c-4edefcfa0056?t=1698125858942&download=true' },
   { name: '이성환', email: 'sunglee@hanyang.ac.kr', office: '5공학관 401호', pos: '교수',   kw: '나노가공 · 초정밀가공 실시간감시',          fields: ['semi', 'mfg'],        lab: 'https://niml.vercel.app/', labName: '나노 지능형제조 연구실', labEn: 'NIML', room: '5공학관 428호', photo: PH + '0/article+%286%29.jpg/ddaff17b-ed77-62e0-37c1-6bbbbd8b8418?t=1698126821193&download=true' },
   { name: '이도형', email: 'dohyung@hanyang.ac.kr', office: '5공학관 302호', pos: '교수',   kw: '유체기계 설계 · 신재생에너지',    fields: ['energy'],             lab: '', labName: '전산응용설계 및 유체공학 연구실', labEn: 'ACDF Lab', room: '5공학관 334호', photo: PH + '0/article+%287%29.jpg/4dbf1bcb-0630-c163-be38-b9765625cbea?t=1698126827746&download=true' },
-  { name: '오제훈', email: 'jehoon@hanyang.ac.kr', office: '5공학관 402호', pos: '교수',   kw: '기계설계 · 혈류역학',             fields: ['bio', 'mfg'],         lab: 'https://amid.hanyang.ac.kr/', labName: '신소재 및 혁신설계 연구실', labEn: 'AMID Lab', room: '5공학관 227호', photo: PH + '0/article+%288%29.jpg/8a018c81-f8af-7623-a4c1-1c4fc6a7798c?t=1698128397686&download=true' },
+  { name: '오제훈', email: 'jehoon@hanyang.ac.kr', office: '5공학관 402호', pos: '교수',   kw: '기계설계 · 직접인쇄 · 혈류역학',             fields: ['bio', 'mfg'],         lab: 'https://amid.hanyang.ac.kr/', labName: '신소재 및 혁신설계 연구실', labEn: 'AMID Lab', room: '5공학관 227호', photo: PH + '0/article+%288%29.jpg/8a018c81-f8af-7623-a4c1-1c4fc6a7798c?t=1698128397686&download=true' },
   { name: '류근', email: 'kryu@hanyang.ac.kr', office: '5공학관 201호',   pos: '교수',   kw: '회전체동역학 · 터보기계', fields: ['mobility'],           lab: 'http://turbolab.hanyang.ac.kr/', labName: '터보기계 연구실', labEn: 'Turbomachinery Lab', room: '5공학관 226호', photo: 'img/prof-ryu-geun.jpg?v=3' },
   { name: '김영득', email: 'youngdeuk@hanyang.ac.kr', office: '5공학관 207호', pos: '교수',   kw: '해수담수화 · 가스 정화 공정',     fields: ['energy'],             lab: 'http://eee.hanyang.ac.kr/', labName: '에너지 및 환경공학 연구실', labEn: 'EEE Lab', room: '5공학관 329호', photo: PH + '0/article+%2810%29.jpg/e433afd5-74ec-73d3-904e-be65800388e5?t=1698128411362&download=true' },
   { name: '윤종헌', email: 'jyoon@hanyang.ac.kr', office: '5공학관 206호', pos: '교수',   kw: '금속 성형 · 3D 프린팅',           fields: ['mfg', 'bio'],         lab: 'http://champ.hanyang.ac.kr/', labName: '하이브리드 소재성형 연구실', labEn: 'CHAMP Lab', room: '5공학관 221-2호', photo: PH + '0/article+%2811%29.jpg/ed57af44-6582-0eb8-242d-5cbb90ae149e?t=1772588816565&download=true' },
@@ -112,6 +112,7 @@ const LAB_PIC = {
 const LAB_SITE_IMG = {
   '강석경': 'https://manufuture.hanyang.ac.kr/media/research/semiconductor-packaging_hu_d4416faf609e3e2c.jpeg',
   '양선웅': 'img/lab-ai-design.jpg',
+  '오제훈': 'img/lab-oh-jehoon.jpg',   // 연구실 제공 사진
 };
 // 카드(340×420) 크기에 맞춘 세로 사진만 받음
 FACULTY.forEach(f => { const p = LAB_PIC[f.name]; f.img = LAB_SITE_IMG[f.name] || (p ? U(p[0], 680, 840, p[1] != null ? [p[1], p[2], p[3]] : null) : U(PIC.lathe, 680, 840)); });

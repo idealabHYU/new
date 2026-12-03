@@ -3677,3 +3677,17 @@ body:has(dialog.bio[open]) { overflow: hidden; }
 .gd-top .gd-sup { display: block; margin-top: 16px; font-size: 19px; font-weight: 800; letter-spacing: -.3px; color: var(--ink-2); }
 .gd-top h2 { margin-top: 4px; font-size: 54px; font-weight: 800; letter-spacing: -2.2px; line-height: 1.15; color: var(--primary); }
 @media (max-width: 900px) { .gd-top .gd-sup { font-size: 16px; margin-top: 12px; } .gd-top h2 { font-size: 40px; letter-spacing: -1.6px; } }
+
+/* v346 약력 보기: 주소 줄 오른쪽 + 버튼 */
+.pf dd.addr { display: flex; align-items: center; gap: 10px; overflow: visible; }
+.pf dd.addr > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pf-bio { flex: none; position: relative; width: 30px; height: 30px; margin: -4px 0 -4px auto; padding: 0; border: 1px solid #CDD6E1; border-radius: 50%; background: #fff; cursor: pointer; transition: border-color .2s, background .2s; }
+.pf-bio i::before, .pf-bio i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 2px; background: var(--primary); transition: background .2s; }
+.pf-bio i::after { transform: rotate(90deg); }
+.pf-bio:hover, .pf-bio:focus-visible { border-color: var(--primary); background: var(--primary); }
+.pf-bio:hover i::before, .pf-bio:hover i::after, .pf-bio:focus-visible i::before, .pf-bio:focus-visible i::after { background: #fff; }
+@media (max-width: 600px) { .pf dd.addr { gap: 6px; } .pf-bio { width: 26px; height: 26px; } .pf-bio i::before, .pf-bio i::after { width: 10px; margin-left: -5px; } }
+
+/* v348 페이지 탭: 개수에 맞춰 균등 분할 (2개·3개) */
+.lnb-main .ptabs:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lnb-main .ptabs:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }

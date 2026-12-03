@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=345">
+<link rel="stylesheet" href="style.css?v=348">
 </head>
 <body>
 <div id="header"></div>
@@ -33,9 +33,9 @@
 
 <div id="footer"></div>
 
-<script src="data.js?v=345"></script>
-<script src="bio.js?v=345"></script>
-<script src="common.js?v=345"></script>
+<script src="data.js?v=348"></script>
+<script src="bio.js?v=348"></script>
+<script src="common.js?v=348"></script>
 <script>
 renderHeader('소개');
 renderFooter();
@@ -72,9 +72,8 @@ fac.innerHTML = ORDER.map(f => `
       <dl>
         <dt>연구실</dt><dd>${f.lab ? `<a href="${f.lab}" target="_blank" rel="noopener">${f.labName}</a>` : f.labName}</dd>
         <dt>연구분야</dt><dd class="kw2">${f.kw}</dd>
-        <dt>주소</dt><dd class="addr">${f.office}</dd>
+        <dt>주소</dt><dd class="addr"><span>${f.office}</span>${BIO[f.name] ? `<button type="button" class="pf-bio" data-n="${f.name}" aria-label="${f.name} 교수 약력 보기" title="약력 보기"><i aria-hidden="true"></i></button>` : ''}</dd>
       </dl>
-      ${BIO[f.name] ? `<button type="button" class="pf-bio" data-n="${f.name}">약력 보기<i aria-hidden="true">+</i></button>` : ''}
     </div>
   </div>`).join('');
 function setFilter(id) {

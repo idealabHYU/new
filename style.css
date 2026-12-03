@@ -3705,3 +3705,16 @@ body:has(dialog.bio[open]) { overflow: hidden; }
 /* v352 교수진: 전임/명예 탭과 아래 분야 필터 사이 구분 */
 body:has(#fac) .lnb-main .ptabs { margin-bottom: 36px; }
 body:has(#fac) #filters { padding-top: 0; }
+
+/* v353 버튼형 탭 공통: 전공이수체계도처럼 사이 구분선 (활성 버튼 양옆은 숨김) */
+.cl-seg:not(.seven):not(.b-seg) > button, .lnb-main .ptabs > a { position: relative; }
+.cl-seg:not(.seven):not(.b-seg) > button + button::before, .lnb-main .ptabs > a + a::before { content: ''; position: absolute; left: -3.5px; top: 16px; bottom: 16px; width: 1px; background: #C3CEDA; transition: opacity .2s; }
+.cl-seg:not(.seven):not(.b-seg) > button.on::before, .cl-seg:not(.seven):not(.b-seg) > button.on + button::before, .lnb-main .ptabs > a.on::before, .lnb-main .ptabs > a.on + a::before { opacity: 0; }
+@media (max-width: 900px) {
+  .cl-seg:not(.seven):not(.b-seg):not(.three) > button:nth-child(odd)::before, .lnb-main .ptabs > a:nth-child(odd)::before { opacity: 0; }
+  .cl-seg:not(.seven):not(.b-seg) > button + button::before, .lnb-main .ptabs > a + a::before { top: 13px; bottom: 13px; }
+}
+/* 버튼이 2개뿐인 곳: 선택 안 된 쪽도 얇은 테두리로 칸을 나눔 */
+.cl-seg:not(.b-seg):has(> :nth-child(2):last-child) > button:not(.on), .lnb-main .ptabs:has(> :nth-child(2):last-child) > a:not(.on) { border-color: #D3DCE6; background: rgba(255, 255, 255, .45); }
+.cl-seg:not(.b-seg):has(> :nth-child(2):last-child) > button:not(.on):hover, .lnb-main .ptabs:has(> :nth-child(2):last-child) > a:not(.on):hover { border-color: #B9C7D8; background: rgba(255, 255, 255, .75); }
+.cl-seg:not(.b-seg):has(> :nth-child(2):last-child) > button::before, .lnb-main .ptabs:has(> :nth-child(2):last-child) > a::before { display: none; }

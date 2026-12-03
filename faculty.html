@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=349">
+<link rel="stylesheet" href="style.css?v=350">
 </head>
 <body>
 <div id="header"></div>
@@ -33,9 +33,9 @@
 
 <div id="footer"></div>
 
-<script src="data.js?v=349"></script>
-<script src="bio.js?v=349"></script>
-<script src="common.js?v=349"></script>
+<script src="data.js?v=350"></script>
+<script src="bio.js?v=350"></script>
+<script src="common.js?v=350"></script>
 <script>
 renderHeader('소개');
 renderFooter();
@@ -64,7 +64,7 @@ const ORDER = FACULTY;
 const ROLE = f => f.name === CHAIR ? '<em class="role">학과장</em>' : '';
 fac.innerHTML = ORDER.map(f => `
   <div class="pf${f.lab ? ' has-lab' : ''}" data-f="${f.grp}"${f.lab ? ` data-lab="${f.lab}"` : ''}>
-    ${f.lab ? `<a class="pf-go" href="${f.lab}" target="_blank" rel="noopener" aria-label="${f.labName} 홈페이지">↗</a>` : ''}
+    ${f.lab ? `<a class="pf-go" href="${f.lab}" target="_blank" rel="noopener" aria-label="${f.labName} 웹사이트"><span>웹사이트</span><i aria-hidden="true">↗</i></a>` : ''}
     <img class="pf-ph" src="${f.photo}" alt="${f.name} 교수" loading="lazy">
     <div class="pf-body">
       <div class="pf-name"><b>${f.name}</b><span>${POS_EN[f.pos] || f.pos}</span>${ROLE(f)}</div>
@@ -81,7 +81,6 @@ function setFilter(id) {
   fil.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
   fac.querySelectorAll('.pf').forEach(p => p.classList.toggle('hide', id !== 'all' && !p.dataset.f.split(' ').includes(id)));
 }
-// 카드 아무 곳이나 누르면 그 교수님 연구실 홈페이지로 (메일·연구실 링크·화살표는 각자 링크 그대로)
 // 약력 보기: 현행 사이트의 약력 · 오피스/연구실 · 주요 연구분야를 팝업으로
 const bio = document.getElementById('bio');
 function openBio(n) {
@@ -97,7 +96,8 @@ function openBio(n) {
 document.getElementById('bioX').onclick = () => bio.close();
 bio.addEventListener('click', e => { if (e.target === bio) bio.close(); });
 fac.addEventListener('click', e => { const b = e.target.closest('.pf-bio'); if (b) { e.stopPropagation(); openBio(b.dataset.n); } }, true);
-fac.addEventListener('click', e => { const c = e.target.closest('.pf[data-lab]'); if (!c || e.target.closest('a,button') || getSelection().toString()) return; window.open(c.dataset.lab, '_blank', 'noopener'); });
+// 카드를 누르면 약력 팝업 (메일·연구실 링크·웹사이트 버튼은 각자 링크 그대로)
+fac.addEventListener('click', e => { const c = e.target.closest('.pf'); if (!c || e.target.closest('a,button') || getSelection().toString()) return; const b = c.querySelector('.pf-bio'); if (b) openBio(b.dataset.n); });
 fil.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.id); });
 setFilter(new URLSearchParams(location.search).get('f') || 'all');
 // 명예교수 (현행 -28-2 기준, 사이트 순서)

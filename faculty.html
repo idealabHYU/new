@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=355">
+<link rel="stylesheet" href="style.css?v=356">
 </head>
 <body>
 <div id="header"></div>
@@ -33,9 +33,9 @@
 
 <div id="footer"></div>
 
-<script src="data.js?v=355"></script>
-<script src="bio.js?v=355"></script>
-<script src="common.js?v=355"></script>
+<script src="data.js?v=356"></script>
+<script src="bio.js?v=356"></script>
+<script src="common.js?v=356"></script>
 <script>
 renderHeader('소개');
 renderFooter();
@@ -99,7 +99,13 @@ fac.addEventListener('click', e => { const b = e.target.closest('.pf-bio'); if (
 // 메일 주소를 누르면 복사 (카드 · 약력 팝업 공통)
 function copyMail(a) {
   const t = a.textContent.trim();
-  const done = () => { a.classList.add('copied'); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove('copied'), 1600); };
+  const done = () => {
+    let el = document.getElementById('toast');
+    if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); }
+    (bio.open ? bio : document.body).append(el);   // 팝업이 열려 있으면 팝업 위에 보이도록
+    el.textContent = LANG === 'en' ? 'Email address copied' : '메일 주소를 복사했습니다';
+    el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1800);
+  };
   const old = () => { const x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.append(x); x.select(); try { document.execCommand('copy'); done(); } catch (e) {} x.remove(); };
   navigator.clipboard ? navigator.clipboard.writeText(t).then(done, old) : old();
 }

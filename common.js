@@ -576,3 +576,4 @@ Object.assign(EN, { '로봇 정밀 제어 · 로봇 매커니즘 설계': 'Preci
 Object.assign(EN, { '웹사이트': 'Website' });
 Object.assign(EN, { '기계설계 · 직접인쇄 · 혈류역학': 'Mechanical design · Direct printing · Hemodynamics' });
 Object.assign(EN, { '복사됨 ✓': 'Copied ✓' });
+Object.assign(EN, { '소재성형 · 피지컬 AI': 'Materials forming · Physical AI' });

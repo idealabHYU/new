@@ -575,3 +575,4 @@ Object.assign(EN, { '약력 보기': 'Biography', '약력': 'Biography', '오피
 Object.assign(EN, { '로봇 정밀 제어 · 로봇 매커니즘 설계': 'Precision robot control · Robot mechanism design' });
 Object.assign(EN, { '웹사이트': 'Website' });
 Object.assign(EN, { '기계설계 · 직접인쇄 · 혈류역학': 'Mechanical design · Direct printing · Hemodynamics' });
+Object.assign(EN, { '복사됨 ✓': 'Copied ✓' });

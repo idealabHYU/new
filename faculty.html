@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=354">
+<link rel="stylesheet" href="style.css?v=355">
 </head>
 <body>
 <div id="header"></div>
@@ -33,9 +33,9 @@
 
 <div id="footer"></div>
 
-<script src="data.js?v=354"></script>
-<script src="bio.js?v=354"></script>
-<script src="common.js?v=354"></script>
+<script src="data.js?v=355"></script>
+<script src="bio.js?v=355"></script>
+<script src="common.js?v=355"></script>
 <script>
 renderHeader('소개');
 renderFooter();
@@ -68,7 +68,7 @@ fac.innerHTML = ORDER.map(f => `
     <img class="pf-ph" src="${f.photo}" alt="${f.name} 교수" loading="lazy">
     <div class="pf-body">
       <div class="pf-name"><b>${f.name}</b><span>${POS_EN[f.pos] || f.pos}</span>${ROLE(f)}</div>
-      <a class="pf-mail" href="mailto:${f.email}"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>${f.email}</a>
+      <a class="pf-mail" href="mailto:${f.email}" title="누르면 메일 주소가 복사됩니다"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>${f.email}</a>
       <dl>
         <dt>연구실</dt><dd>${f.lab ? `<a href="${f.lab}" target="_blank" rel="noopener">${f.labName}</a>` : f.labName}</dd>
         <dt>연구분야</dt><dd class="kw2">${f.kw}</dd>
@@ -96,6 +96,14 @@ function openBio(n) {
 document.getElementById('bioX').onclick = () => bio.close();
 bio.addEventListener('click', e => { if (e.target === bio) bio.close(); });
 fac.addEventListener('click', e => { const b = e.target.closest('.pf-bio'); if (b) { e.stopPropagation(); openBio(b.dataset.n); } }, true);
+// 메일 주소를 누르면 복사 (카드 · 약력 팝업 공통)
+function copyMail(a) {
+  const t = a.textContent.trim();
+  const done = () => { a.classList.add('copied'); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove('copied'), 1600); };
+  const old = () => { const x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.append(x); x.select(); try { document.execCommand('copy'); done(); } catch (e) {} x.remove(); };
+  navigator.clipboard ? navigator.clipboard.writeText(t).then(done, old) : old();
+}
+document.addEventListener('click', e => { const a = e.target.closest('.pf-mail, .bio-mail a[href^="mailto:"]'); if (!a) return; e.preventDefault(); e.stopPropagation(); copyMail(a); }, true);
 // 카드를 누르면 약력 팝업 (메일·연구실 링크·웹사이트 버튼은 각자 링크 그대로)
 fac.addEventListener('click', e => { const c = e.target.closest('.pf'); if (!c || e.target.closest('a,button') || getSelection().toString()) return; const b = c.querySelector('.pf-bio'); if (b) openBio(b.dataset.n); });
 fil.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.id); });

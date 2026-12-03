@@ -3718,3 +3718,9 @@ body:has(#fac) #filters { padding-top: 0; }
 .cl-seg:not(.b-seg):has(> :nth-child(2):last-child) > button:not(.on), .lnb-main .ptabs:has(> :nth-child(2):last-child) > a:not(.on) { border-color: #D3DCE6; background: rgba(255, 255, 255, .45); }
 .cl-seg:not(.b-seg):has(> :nth-child(2):last-child) > button:not(.on):hover, .lnb-main .ptabs:has(> :nth-child(2):last-child) > a:not(.on):hover { border-color: #B9C7D8; background: rgba(255, 255, 255, .75); }
 .cl-seg:not(.b-seg):has(> :nth-child(2):last-child) > button::before, .lnb-main .ptabs:has(> :nth-child(2):last-child) > a::before { display: none; }
+
+/* v355 메일 주소 클릭 → 복사 + '복사됨' 표시 */
+.pf-mail, .bio-mail a[href^="mailto:"] { position: relative; }
+.pf-mail::after, .bio-mail a[href^="mailto:"]::after { content: '복사됨 ✓'; position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); padding: 3px 9px; border: 1px solid var(--primary); border-radius: 999px; background: #fff; font-size: 12.5px; font-weight: 800; color: var(--primary); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.pf-mail.copied::after, .bio-mail a.copied::after { opacity: 1; }
+@media (max-width: 640px) { .pf-mail::after { left: auto; right: 0; top: auto; bottom: calc(100% + 4px); transform: none; } }

@@ -3702,3 +3702,6 @@ body:has(dialog.bio[open]) { overflow: hidden; }
 .pf .pf-go:hover i, .pf .pf-go:focus-visible i { color: #fff; transform: translate(1px, -1px); }
 .pf.has-lab .pf-name { padding-right: 112px; }
 @media (max-width: 640px) { .pf-go { top: 10px; right: 10px; width: 36px; height: 36px; padding: 0; justify-content: center; } .pf-go span { display: none; } .pf.has-lab .pf-name { padding-right: 42px; } }
+/* v352 교수진: 전임/명예 탭과 아래 분야 필터 사이 구분 */
+body:has(#fac) .lnb-main .ptabs { margin-bottom: 36px; }
+body:has(#fac) #filters { padding-top: 0; }

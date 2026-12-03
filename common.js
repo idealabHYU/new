@@ -571,3 +571,4 @@ Object.assign(EN, { '안내': 'Info' });
 Object.assign(EN, { '8대 산업': 'Eight key industries', '에 필요한 기계공학을 체계적으로 배웁니다': ' rely on what we teach, step by step' });
 
 Object.assign(EN, { '나노가공 · 초정밀가공 실시간감시': 'Nano machining · Real-time monitoring of ultra-precision machining', 'AI 기반 공학 설계': 'AI-driven engineering design', '첨단 제조 · 반도체 패키징': 'Advanced manufacturing · Semiconductor packaging', '회전체동역학 · 터보기계': 'Rotordynamics · Turbomachinery', 'xEV · 미래모빌리티': 'xEV · Future mobility' });
+Object.assign(EN, { '약력 보기': 'Biography', '약력': 'Biography', '오피스 / 연구실': 'Office / Lab', '주요 연구분야': 'Research areas', '닫기': 'Close' });

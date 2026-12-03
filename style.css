@@ -3648,3 +3648,27 @@ html[lang="en"] .fab a b { font-size: 15.5px; }
 /* v340 장학 필터: 자대생 / 타대생 두 개 */
 .cl-seg.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sc-f { margin-bottom: 32px; }
+
+/* v343 교수진: 약력 보기 버튼 + 약력 팝업 */
+.pf-bio { display: inline-flex; align-items: center; gap: 8px; height: 34px; margin-top: 12px; padding: 0 14px 0 15px; border: 1px solid #CDD6E1; border-radius: 999px; background: #fff; font-size: 14px; font-weight: 800; color: var(--ink); cursor: pointer; transition: border-color .2s, color .2s; }
+.pf-bio i { font-style: normal; font-size: 17px; font-weight: 700; line-height: 1; color: var(--primary); }
+.pf-bio:hover, .pf-bio:focus-visible { border-color: var(--primary); color: var(--primary); }
+dialog.bio { width: min(720px, calc(100% - 32px)); max-height: min(86vh, 900px); padding: 0; border: 0; border-radius: 20px; background: #fff; color: var(--ink); box-shadow: 0 24px 60px rgba(10, 25, 45, .25); }
+dialog.bio::backdrop { background: rgba(12, 20, 32, .5); }
+.bio-in { position: relative; max-height: min(86vh, 900px); overflow: auto; padding: 34px 40px 30px; }
+.bio-x { position: absolute; top: 14px; right: 16px; width: 40px; height: 40px; border: 0; background: none; font-size: 30px; line-height: 1; color: var(--ink-3); cursor: pointer; }
+.bio-x:hover { color: var(--ink); }
+.bio-head { display: flex; align-items: center; gap: 22px; padding-bottom: 22px; border-bottom: 2px solid var(--ink); }
+.bio-head img { flex: none; width: 96px; height: 122px; object-fit: cover; object-position: top; border-radius: 10px; background: var(--tint); }
+.bio-head h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.6px; }
+#bioPos { margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--ink-3); }
+.bio-mail { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 15px; }
+.bio-mail a { color: var(--primary); font-weight: 700; }
+#bioBody section { padding: 20px 0; border-bottom: 1px solid var(--line); }
+#bioBody section:last-child { border-bottom: 0; padding-bottom: 4px; }
+#bioBody h3 { margin: 0 0 10px; font-size: 17px; font-weight: 800; color: var(--primary); }
+#bioBody ul { margin: 0; padding: 0; list-style: none; }
+#bioBody li { font-size: 15.5px; line-height: 1.75; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .bio-in { padding: 26px 20px 22px; } .bio-head { gap: 16px; } .bio-head img { width: 76px; height: 96px; } .bio-head h2 { font-size: 22px; } #bioBody li { font-size: 14.5px; } }
+dialog.bio { position: fixed; inset: 0; margin: auto; height: fit-content; }
+body:has(dialog.bio[open]) { overflow: hidden; }

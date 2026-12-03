@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=342">
+<link rel="stylesheet" href="style.css?v=344">
 </head>
 <body>
 <div id="header"></div>
@@ -16,7 +16,7 @@
   <div class="crumb">홈 › 소개 › 교수진</div>
   <h1>교수진</h1>
   <nav class="subtabs">
-    <a class="on" href="?t=full" data-t="full">전임교수</a><a href="?t=em" data-t="em">명예교수</a><a href="?t=adj" data-t="adj">초빙교수</a><a href="?t=res" data-t="res">연구교수</a>
+    <a class="on" href="?t=full" data-t="full">전임교수</a><a href="?t=em" data-t="em">명예교수</a>
   </nav>
 </div></div>
 
@@ -24,14 +24,18 @@
   <div class="tpane" id="pane-full"><div class="filters" id="filters"></div>
   <div class="fac2" id="fac"></div></div>
   <div class="tpane" id="pane-em" hidden><div class="em-grid" id="emer"></div></div>
-  <div class="tpane" id="pane-adj" hidden><div class="empty"><b>등록된 초빙교수가 없습니다</b><small>초빙교수 정보는 추후 업데이트됩니다.</small></div></div>
-  <div class="tpane" id="pane-res" hidden><div class="empty"><b>등록된 연구교수가 없습니다</b><small>연구교수 정보는 추후 업데이트됩니다.</small></div></div>
 </main>
+<dialog class="bio" id="bio" aria-labelledby="bioName"><div class="bio-in">
+  <button type="button" class="bio-x" id="bioX" aria-label="닫기">×</button>
+  <div class="bio-head"><img id="bioPh" alt=""><div><h2 id="bioName"></h2><p id="bioPos"></p><p class="bio-mail" id="bioMail"></p></div></div>
+  <div id="bioBody"></div>
+</div></dialog>
 
 <div id="footer"></div>
 
-<script src="data.js?v=342"></script>
-<script src="common.js?v=342"></script>
+<script src="data.js?v=344"></script>
+<script src="bio.js?v=344"></script>
+<script src="common.js?v=344"></script>
 <script>
 renderHeader('소개');
 renderFooter();
@@ -53,9 +57,9 @@ const fbtn = (id, name, n) => `<button data-id="${id}"><span class="fi"><svg vie
 // 분류: 4대 역학 + 설계 + 생산
 fil.innerHTML = fbtn('all', '전체', FACULTY.length) + GROUPS.map(g => fbtn(g.id, g.name, countOf(g.id))).join('');
 // 연세대 기계공학부 교수진 페이지 형식: 사진 | 이름·직위 / 이메일 / 연구실 ↗ / 연구 키워드 / 오피스 (전화번호 제외)
-// 정렬: 학과장만 맨 위, 나머지는 현행 사이트(-28) 순서 그대로 = 임용 순 (신임 교수가 아래)
+// 정렬: 현행 사이트(-28) 순서 그대로 = 임용 순 (학과장도 원래 자리)
 const CHAIR = '김남욱';
-const ORDER = [...FACULTY.filter(f => f.name === CHAIR), ...FACULTY.filter(f => f.name !== CHAIR)];
+const ORDER = FACULTY;
 // 주소는 한글(5공학관 208호)로 표시. 영어 보기(EN)에서는 common.js의 규칙이 Engineering Building #5, Room 208 형식으로 바꿈
 const ROLE = f => f.name === CHAIR ? '<em class="role">학과장</em>' : '';
 fac.innerHTML = ORDER.map(f => `
@@ -70,6 +74,7 @@ fac.innerHTML = ORDER.map(f => `
         <dt>연구분야</dt><dd class="kw2">${f.kw}</dd>
         <dt>주소</dt><dd class="addr">${f.office}</dd>
       </dl>
+      ${BIO[f.name] ? `<button type="button" class="pf-bio" data-n="${f.name}">약력 보기<i aria-hidden="true">+</i></button>` : ''}
     </div>
   </div>`).join('');
 function setFilter(id) {
@@ -78,7 +83,22 @@ function setFilter(id) {
   fac.querySelectorAll('.pf').forEach(p => p.classList.toggle('hide', id !== 'all' && !p.dataset.f.split(' ').includes(id)));
 }
 // 카드 아무 곳이나 누르면 그 교수님 연구실 홈페이지로 (메일·연구실 링크·화살표는 각자 링크 그대로)
-fac.addEventListener('click', e => { const c = e.target.closest('.pf[data-lab]'); if (!c || e.target.closest('a') || getSelection().toString()) return; window.open(c.dataset.lab, '_blank', 'noopener'); });
+// 약력 보기: 현행 사이트의 약력 · 오피스/연구실 · 주요 연구분야를 팝업으로
+const bio = document.getElementById('bio');
+function openBio(n) {
+  const f = FACULTY.find(x => x.name === n), B = BIO[n]; if (!f || !B) return;
+  document.getElementById('bioPh').src = f.photo;
+  document.getElementById('bioName').textContent = n + ' 교수';
+  document.getElementById('bioPos').textContent = f.pos + (POS_EN[f.pos] ? ` (${POS_EN[f.pos]})` : '') + (n === CHAIR ? ' · 학과장' : '');
+  document.getElementById('bioMail').innerHTML = `<a href="mailto:${f.email}">${f.email}</a>` + (f.lab ? ` <a href="${f.lab}" target="_blank" rel="noopener">${f.labName} ↗</a>` : '');
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.getElementById('bioBody').innerHTML = B.map(([h, ls]) => `<section><h3>${h}</h3><ul>${ls.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>`).join('');
+  bio.showModal(); bio.querySelector('.bio-in').scrollTop = 0;
+}
+document.getElementById('bioX').onclick = () => bio.close();
+bio.addEventListener('click', e => { if (e.target === bio) bio.close(); });
+fac.addEventListener('click', e => { const b = e.target.closest('.pf-bio'); if (b) { e.stopPropagation(); openBio(b.dataset.n); } }, true);
+fac.addEventListener('click', e => { const c = e.target.closest('.pf[data-lab]'); if (!c || e.target.closest('a,button') || getSelection().toString()) return; window.open(c.dataset.lab, '_blank', 'noopener'); });
 fil.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.id); });
 setFilter(new URLSearchParams(location.search).get('f') || 'all');
 // 명예교수 (현행 -28-2 기준, 사이트 순서)

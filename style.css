@@ -3729,3 +3729,10 @@ body:has(#fac) #filters { padding-top: 0; }
 .pf.has-lab .pf-go:hover i, .pf.has-lab .pf-go:focus-visible i { color: var(--primary); transform: translate(2px, -2px); }
 .pf-bio:hover, .pf-bio:focus-visible { background: #fff; border-color: var(--primary); }
 .pf-bio:hover i::before, .pf-bio:hover i::after, .pf-bio:focus-visible i::before, .pf-bio:focus-visible i::after { background: var(--primary); }
+
+/* v362 버튼 2개짜리 탭: 전공이수체계도처럼 비활성은 글자만, 가운데 세로 구분선 */
+.cl-seg:not(.b-seg):has(> :nth-child(2):last-child), .lnb-main .ptabs:has(> :nth-child(2):last-child) { column-gap: 16px; }
+.cl-seg:not(.b-seg):has(> :nth-child(2):last-child) > button:not(.on), .lnb-main .ptabs:has(> :nth-child(2):last-child) > a:not(.on) { border-color: transparent; background: none; }
+.cl-seg:not(.b-seg):has(> :nth-child(2):last-child) > button:not(.on):hover, .lnb-main .ptabs:has(> :nth-child(2):last-child) > a:not(.on):hover { border-color: transparent; background: rgba(255, 255, 255, .55); }
+.cl-seg:not(.b-seg):has(> :nth-child(2):last-child) > button + button::before, .lnb-main .ptabs:has(> :nth-child(2):last-child) > a + a::before { display: block; opacity: 1 !important; left: -8.5px; top: 16px; bottom: 16px; }
+@media (max-width: 900px) { .cl-seg:not(.b-seg):has(> :nth-child(2):last-child) > button + button::before, .lnb-main .ptabs:has(> :nth-child(2):last-child) > a + a::before { top: 12px; bottom: 12px; } }

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=356">
+<link rel="stylesheet" href="style.css?v=360">
 </head>
 <body>
 <div id="header"></div>
@@ -21,7 +21,7 @@
 </div></div>
 
 <main class="wrap pg">
-  <div class="tpane" id="pane-full"><div class="filters" id="filters"></div>
+  <div class="tpane" id="pane-full"><div class="cl-seg seven fac-seg" id="filters"></div>
   <div class="fac2" id="fac"></div></div>
   <div class="tpane" id="pane-em" hidden><div class="em-grid" id="emer"></div></div>
 </main>
@@ -33,9 +33,9 @@
 
 <div id="footer"></div>
 
-<script src="data.js?v=356"></script>
-<script src="bio.js?v=356"></script>
-<script src="common.js?v=356"></script>
+<script src="data.js?v=360"></script>
+<script src="bio.js?v=360"></script>
+<script src="common.js?v=360"></script>
 <script>
 renderHeader('소개');
 renderFooter();
@@ -53,9 +53,10 @@ const FIC = {
   ai: '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 15l1.5-6h1L13 15M9.6 12.8h2.8M16 9v6"/>',
   mfg: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
 };
-const fbtn = (id, name, n) => `<button data-id="${id}"><span class="fi"><svg viewBox="0 0 24 24">${FIC[id] || FIC.all}</svg></span><b>${name}</b><i>${n}명</i></button>`;
+// 분야 버튼: 전공이수체계도 탭과 같은 모양 (분야명 + 인원수)
+const fbtn = (id, name, n) => `<button data-id="${id}">${name}<i>${n}</i></button>`;
 // 분류: 4대 역학 + 설계 + 생산
-fil.innerHTML = fbtn('all', '전체', FACULTY.length) + GROUPS.map(g => fbtn(g.id, g.name, countOf(g.id))).join('');
+fil.innerHTML = fbtn('all', '전체 보기', FACULTY.length) + GROUPS.map(g => fbtn(g.id, g.name, countOf(g.id))).join('');
 // 연세대 기계공학부 교수진 페이지 형식: 사진 | 이름·직위 / 이메일 / 연구실 ↗ / 연구 키워드 / 오피스 (전화번호 제외)
 // 정렬: 현행 사이트(-28) 순서 그대로 = 임용 순 (학과장도 원래 자리)
 const CHAIR = '김남욱';

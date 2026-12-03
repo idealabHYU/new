@@ -3672,3 +3672,8 @@ dialog.bio::backdrop { background: rgba(12, 20, 32, .5); }
 @media (max-width: 600px) { .bio-in { padding: 26px 20px 22px; } .bio-head { gap: 16px; } .bio-head img { width: 76px; height: 96px; } .bio-head h2 { font-size: 22px; } #bioBody li { font-size: 14.5px; } }
 dialog.bio { position: fixed; inset: 0; margin: auto; height: fit-content; }
 body:has(dialog.bio[open]) { overflow: hidden; }
+
+/* v345 대학원 소개: 학과명 강조 */
+.gd-top .gd-sup { display: block; margin-top: 16px; font-size: 19px; font-weight: 800; letter-spacing: -.3px; color: var(--ink-2); }
+.gd-top h2 { margin-top: 4px; font-size: 54px; font-weight: 800; letter-spacing: -2.2px; line-height: 1.15; color: var(--primary); }
+@media (max-width: 900px) { .gd-top .gd-sup { font-size: 16px; margin-top: 12px; } .gd-top h2 { font-size: 40px; letter-spacing: -1.6px; } }

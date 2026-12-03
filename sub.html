@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=344">
+<link rel="stylesheet" href="style.css?v=345">
 </head>
 <body>
 <div id="header"></div>
@@ -19,8 +19,8 @@
 <main class="wrap pg" id="content"></main>
 <div id="footer"></div>
 
-<script src="data.js?v=344"></script>
-<script src="common.js?v=344"></script>
+<script src="data.js?v=345"></script>
+<script src="common.js?v=345"></script>
 <script>
 // 내용 출처: 현행 mech.hanyang.ac.kr (학과소개 -26-, 인사말 -27, 연혁 -29, 방문안내 -31, 교과과정 -19/-14, 학생회 -23, 장학 -32/-33, 사업단 -13, 리서치프로파일 -30)
 const q = new URLSearchParams(location.search);
@@ -346,7 +346,7 @@ const PAGES = {
     ${H('졸업 후 진로')}<ol class="cr">${['자동차 · 모빌리티', '반도체 · 디스플레이', '항공 · 우주', '에너지 · 원자력', '조선 · 해양 · 건설', '로봇 · 스마트팩토리', '바이오 · 의료기기', '공기업 · 연구소 · 대학원'].map((x, k) => `<li><i>${String(k + 1).padStart(2, '0')}</i><b>${x}</b></li>`).join('')}</ol>
     ${H('바로가기')}${LINKS(link('ERICA 입학처', 'http://goerica.hanyang.ac.kr/intro.asp', '모집요강 · 전형 안내'), link('학부 교과과정', 'sub.html?m=2&s=0', '학년별 전체 과목'))}`,
 
-  '1-1': `${TOP('GRADUATE', '일반대학원 <em>기계설계공학과</em>')}
+  '1-1': `<div class="ab-top gd-top"><span class="ab-k">GRADUATE</span><small class="gd-sup">일반대학원</small><h2>기계설계공학과</h2></div>
     ${P('최신 이론과 응용 기법을 교육·연구해 해석력과 창의력, 종합적 이해력을 겸비한 정예 석·박사 연구기술자를 양성합니다.')}
     ${ROWS([['학위과정', '석사 · 박사 · 석박사통합'], ['지원 자격', '기계공학 또는 관련 분야 학사학위 소지자']])}
     ${H('바로가기')}${LINKS(link('대학원 입학 안내', 'http://www.grad.hanyang.ac.kr/', '한양대학교 대학원'), link('대학원 장학 안내', 'sub.html?m=3&s=5', '장학 제도 한눈에'), link('연구실 목록', 'sub.html?m=4&s=0', '20개 연구실'))}`,

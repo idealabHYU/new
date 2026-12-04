@@ -113,6 +113,7 @@ const LAB_SITE_IMG = {
   '강석경': 'https://manufuture.hanyang.ac.kr/media/research/semiconductor-packaging_hu_d4416faf609e3e2c.jpeg',
   '양선웅': 'img/lab-ai-design.jpg',
   '오제훈': 'img/lab-oh-jehoon.jpg',   // 연구실 제공 사진
+  '이성환': 'img/lab-lee-sunghwan.jpg',   // 연구실 제공 사진(밀링 가공)
 };
 // 카드(340×420) 크기에 맞춘 세로 사진만 받음
 FACULTY.forEach(f => { const p = LAB_PIC[f.name]; f.img = LAB_SITE_IMG[f.name] || (p ? U(p[0], 680, 840, p[1] != null ? [p[1], p[2], p[3]] : null) : U(PIC.lathe, 680, 840)); });

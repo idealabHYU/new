@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=366">
+<link rel="stylesheet" href="style.css?v=367">
 </head>
 <body>
 <div id="header"></div>
@@ -19,8 +19,8 @@
 <main class="wrap pg" id="content"></main>
 <div id="footer"></div>
 
-<script src="data.js?v=366"></script>
-<script src="common.js?v=366"></script>
+<script src="data.js?v=367"></script>
+<script src="common.js?v=367"></script>
 <script>
 // 내용 출처: 현행 mech.hanyang.ac.kr (학과소개 -26-, 인사말 -27, 연혁 -29, 방문안내 -31, 교과과정 -19/-14, 학생회 -23, 장학 -32/-33, 사업단 -13, 리서치프로파일 -30)
 const q = new URLSearchParams(location.search);
@@ -436,12 +436,8 @@ function goSub(k, push) {
   if (k === s) return;
   s = k; paintHead();
   if (push) history.pushState({ m, s }, '', subHref(m, s));
-  content.classList.add('pg-out');
-  setTimeout(() => {
-    content.innerHTML = PAGES[`${m}-${s}`] || empty('준비 중인 페이지입니다.');
-    content.classList.remove('pg-out'); content.classList.add('pg-in');
-    requestAnimationFrame(() => requestAnimationFrame(() => content.classList.remove('pg-in')));
-  }, 180);
+  // 기다림 없이 바로 바꿈 (예전: 0.18초 사라짐 + 0.18초 나타남 → 누를 때마다 굼뜨게 느껴짐)
+  content.innerHTML = PAGES[`${m}-${s}`] || empty('준비 중인 페이지입니다.');
 }
 document.getElementById('subtabs').addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a) return;

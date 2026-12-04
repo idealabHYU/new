@@ -577,3 +577,4 @@ Object.assign(EN, { '웹사이트': 'Website' });
 Object.assign(EN, { '기계설계 · 직접인쇄 · 혈류역학': 'Mechanical design · Direct printing · Hemodynamics' });
 Object.assign(EN, { '복사됨 ✓': 'Copied ✓' });
 Object.assign(EN, { '소재성형 · 피지컬 AI': 'Materials forming · Physical AI' });
+Object.assign(EN, { '핵분열에서 발생하는 에너지로 전기를 만듭니다': 'Generating electricity from the energy of nuclear fission', '한국원자력안전기술원': 'Korea Institute of Nuclear Safety' });

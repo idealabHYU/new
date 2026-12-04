@@ -68,9 +68,9 @@ function renderHeader(active) {
   document.getElementById('header').innerHTML = `
   <header class="gnb">
     <div class="wrap bar">
-      <a class="logo" href="index.html" aria-label="한양대학교 기계공학과 홈">
+      <a class="logo" href="index.html" aria-label="한양대학교 ${active === '대학원' ? '기계설계공학과' : '기계공학과'} 홈">
         <img class="emb" src="img/hanyang-emblem-flat.svg" alt="" width="48" height="49">
-        <b class="uni">한양대학교</b><span class="sep"></span><b>기계공학과</b>
+        <b class="uni">한양대학교</b><span class="sep"></span><b>${active === '대학원' ? '기계설계공학과' : '기계공학과'}</b>
       </a>
       <ul class="menu"><li class="m-utl">
         <a href="https://ieng.hanyang.ac.kr/home" target="_blank" rel="noopener" data-keep>${LANG === 'en' ? 'Eng. College' : '공학대학'}</a>

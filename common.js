@@ -254,7 +254,7 @@ if (LANG === 'en') {
   document.documentElement.lang = 'en';
   addEventListener('DOMContentLoaded', () => {
     translateNode(document.body);
-    document.title = document.title.replace('기계공학과 개편 데모', 'Mechanical Engineering · Demo');
+    document.title = document.title.replace('한양대학교 기계공학과', 'Hanyang University Mechanical Engineering');
     new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
       if (n.nodeType === 1) translateNode(n); else if (n.nodeType === 3 && n.parentElement) translateNode(n.parentElement);   // 이미 지워진 글자 조각은 건너뜀
     }))).observe(document.body, { childList: true, subtree: true });
@@ -579,3 +579,4 @@ Object.assign(EN, { '복사됨 ✓': 'Copied ✓' });
 Object.assign(EN, { '소재성형 · 피지컬 AI': 'Materials forming · Physical AI' });
 Object.assign(EN, { '핵분열에서 발생하는 에너지로 전기를 만듭니다': 'Generating electricity from the energy of nuclear fission', '한국원자력안전기술원': 'Korea Institute of Nuclear Safety' });
 Object.assign(EN, { '나노 지능형가공 연구실': 'Nano Intelligent Machining Lab' });
+Object.assign(EN, { '전기차·자율주행차 설계 및 구동 시스템 개발': 'Design of EVs, autonomous vehicles and drive systems', '반도체 제조 장비 설계 및 초정밀 공정 제어': 'Semiconductor equipment design and ultra-precision process control', '항공기·발사체·위성 구조 및 추진 시스템 설계': 'Structures and propulsion for aircraft, launch vehicles and satellites', '핵분열 에너지 기반 원자력 발전 시스템': 'Nuclear power systems based on fission energy', '첨단 무기체계 및 방산 장비 설계·개발': 'Design and development of advanced defense systems', '로봇 메커니즘 설계 및 정밀 제어': 'Robot mechanism design and precision control', '의료기기 및 진단 장비 설계·개발': 'Design and development of medical and diagnostic devices', 'AI 기반 기계 설계 및 제조 자율화': 'AI-driven mechanical design and autonomous manufacturing', '한국항공우주산업': 'Korea Aerospace Industries' });

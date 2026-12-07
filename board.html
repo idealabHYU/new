@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>공지사항 · 기계공학과 홈페이지 Demo</title>
+<title>한양대학교 기계공학과</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=369">
+<link rel="stylesheet" href="style.css?v=370">
 </head>
 <body>
 <div id="header"></div>
@@ -34,9 +37,9 @@
 
 <div id="footer"></div>
 
-<script src="data.js?v=369"></script>
-<script src="posts.js?v=369"></script>
-<script src="common.js?v=369"></script>
+<script src="data.js?v=370"></script>
+<script src="posts.js?v=370"></script>
+<script src="common.js?v=370"></script>
 <script>
 renderHeader('게시판');
 renderFooter();
@@ -55,7 +58,7 @@ const ALL = B.src.flatMap(k => POSTS[k].items.map(([id, t, d], i) => ({ id, t, k
 let page = 1; const PER = 10;
 document.getElementById('btitle').textContent = B.name;
 document.getElementById('crumb').textContent = `홈 › 게시판 › ${B.name}`;
-document.title = `${B.name} · 기계공학과 홈페이지 Demo`;
+document.title = LANG === 'en' ? 'Hanyang University Mechanical Engineering' : '한양대학교 기계공학과';
 document.querySelector('.btable thead tr').innerHTML = `${KIND ? '<th style="width:120px">구분</th>' : ''}<th style="width:90px">번호</th><th>제목</th>`;
 const kt = document.getElementById('ktabs');
 if (KIND) {

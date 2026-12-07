@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기계공학과 홈페이지 Demo</title>
+<title>한양대학교 기계공학과</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=369">
+<link rel="stylesheet" href="style.css?v=370">
 </head>
 <body>
 <div id="header"></div>
@@ -100,9 +103,9 @@
 
 <div id="footer"></div>
 
-<script src="data.js?v=369"></script>
-<script src="posts.js?v=369"></script>
-<script src="common.js?v=369"></script>
+<script src="data.js?v=370"></script>
+<script src="posts.js?v=370"></script>
+<script src="common.js?v=370"></script>
 <script>
 renderHeader('');
 renderFooter();
@@ -240,14 +243,14 @@ if (LANG === 'en') ['nlist', 'jobs'].forEach(id => { const p = document.createEl
   const w = document.getElementById('show'); if (!w) return;
   // [산업, 대표 진출처(기업), 한 줄 설명, 관련 연구기관(공식 명칭)]
   const D = [
-    ["자동차", "현대자동차 · 기아 · 현대모비스", "전기차와 자율주행차를 만듭니다", "한국자동차연구원 · 한국기계연구원"],
-    ["반도체", "삼성전자 · SK하이닉스 · 삼성SDI", "반도체를 만드는 장비를 설계합니다", "한국전자통신연구원 · 나노종합기술원"],
-    ["항공우주", "한화에어로스페이스 · KAI · 대한항공", "로켓과 비행기, 인공위성을 만듭니다", "한국항공우주연구원 · 한국천문연구원"],
-    ["원자력", "한국전력 · 한국수력원자력 · 두산에너빌리티", "핵분열에서 발생하는 에너지로 전기를 만듭니다", "한국원자력연구원 · 한국원자력안전기술원"],
-    ["국방", "LIG넥스원 · 현대로템 · 한화시스템", "전투기와 전차로 나라를 지킵니다", "국방과학연구소 · 국방기술품질원"],
-    ["로봇", "두산로보틱스 · 레인보우로보틱스 · 현대로보틱스", "사람을 돕는 로봇을 설계합니다", "한국로봇융합연구원 · 한국생산기술연구원"],
-    ["바이오", "삼성메디슨 · 오스템임플란트 · 바디프렌드", "MRI 같은 병원 장비를 만듭니다", "한국과학기술연구원 · 한국생명공학연구원"],
-    ["인공지능", "네이버 · 현대오토에버 · 안랩", "AI로 기계를 설계하고 더 똑똑하게 만듭니다", "한국전자통신연구원 · 한국과학기술연구원"]];
+    ["자동차", "현대자동차 · 기아 · 현대모비스", "전기차·자율주행차 설계 및 구동 시스템 개발", "한국자동차연구원 · 한국기계연구원"],
+    ["반도체", "삼성전자 · SK하이닉스 · 삼성SDI", "반도체 제조 장비 설계 및 초정밀 공정 제어", "한국전자통신연구원 · 나노종합기술원"],
+    ["항공우주", "한화에어로스페이스 · KAI · 대한항공", "항공기·발사체·위성 구조 및 추진 시스템 설계", "한국항공우주연구원 · 한국천문연구원"],
+    ["원자력", "한국전력 · 한국수력원자력 · 두산에너빌리티", "핵분열 에너지 기반 원자력 발전 시스템", "한국원자력연구원 · 한국원자력안전기술원"],
+    ["국방", "LIG넥스원 · 현대로템 · 한화시스템", "첨단 무기체계 및 방산 장비 설계·개발", "국방과학연구소 · 국방기술품질원"],
+    ["로봇", "두산로보틱스 · 레인보우로보틱스 · 현대로보틱스", "로봇 메커니즘 설계 및 정밀 제어", "한국로봇융합연구원 · 한국생산기술연구원"],
+    ["바이오", "삼성메디슨 · 오스템임플란트 · 바디프렌드", "의료기기 및 진단 장비 설계·개발", "한국과학기술연구원 · 한국생명공학연구원"],
+    ["인공지능", "삼성전자 · 현대자동차 · 한국항공우주산업", "AI 기반 기계 설계 및 제조 자율화", "한국전자통신연구원 · 한국과학기술연구원"]];
   // 첫 사진만 바로, 나머지는 페이지가 다 뜬 뒤 미리 받아 둠 (넘어갈 때 빈 화면·끊김 없음)
   const shIm = [...w.querySelectorAll('.sh-view img')];
   shIm[0].src = U(SHOW_IMG[0], 1100);

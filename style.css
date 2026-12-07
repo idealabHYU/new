@@ -3736,3 +3736,60 @@ body:has(#fac) #filters { padding-top: 0; }
 .cl-seg:not(.b-seg):has(> :nth-child(2):last-child) > button:not(.on):hover, .lnb-main .ptabs:has(> :nth-child(2):last-child) > a:not(.on):hover { border-color: transparent; background: rgba(255, 255, 255, .55); }
 .cl-seg:not(.b-seg):has(> :nth-child(2):last-child) > button + button::before, .lnb-main .ptabs:has(> :nth-child(2):last-child) > a + a::before { display: block; opacity: 1 !important; left: -8.5px; top: 16px; bottom: 16px; }
 @media (max-width: 900px) { .cl-seg:not(.b-seg):has(> :nth-child(2):last-child) > button + button::before, .lnb-main .ptabs:has(> :nth-child(2):last-child) > a + a::before { top: 12px; bottom: 12px; } }
+
+/* v372 로고 학과명: 학부·대학원 두 학과를 항상 함께 (작은 구분 글씨를 학과명 위에, 학과명은 한 줄) */
+.logo .dept { display: flex; align-items: flex-end; white-space: nowrap; }
+.logo .dp { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.logo .dp small { font-size: 11.5px; font-weight: 600; line-height: 1; color: #8090A2; letter-spacing: 0; }
+.logo .dept b { display: block; font-size: 18px !important; line-height: 1.1 !important; font-weight: 700; letter-spacing: -.4px; color: #004483; }
+.logo .dp + .dp { margin-left: 12px; padding-left: 13px; }
+.logo .dp + .dp::before { content: ''; position: absolute; left: 0; bottom: 3px; width: 1px; height: 15px; background: #C9D3DE; }
+/* 데스크톱: 학과명이 길어진 만큼 상단 메뉴 칸이 화면 폭에 맞춰 자동으로 줄어듦 (오른쪽 링크가 밀려나지 않게) */
+@media (min-width: 901px) {
+  html:not([lang="en"]) .gnb .menu { min-width: 0; flex-shrink: 1; }
+  html:not([lang="en"]) .gnb .menu > li:not(.m-utl) { flex: 0 1 auto; min-width: 0; }
+}
+/* 좁은 데스크톱·태블릿·휴대폰: 학과명을 두 줄로 쌓아 폭을 줄임 (작은 구분 글씨는 학과명 앞) */
+@media (max-width: 1180px) {
+  .logo .dept { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .logo .dp { flex-direction: row; align-items: baseline; gap: 5px; }
+  .logo .dp + .dp { margin-left: 0; padding-left: 0; }
+  .logo .dp + .dp::before { display: none; }
+  .logo .dp small { min-width: 30px; font-size: 11px; }
+  .logo .dept b { font-size: 15px !important; }
+}
+@media (max-width: 900px) {
+  .logo { gap: 10px; }
+  .logo .dept { gap: 2px; }
+  .logo .dp small { min-width: 27px; font-size: 10.5px; }
+  .logo .dept b { font-size: 13.5px !important; }
+}
+/* 영어 화면: 학과명이 길어 항상 두 줄로 쌓음 */
+html[lang="en"] .logo .dept { flex-direction: column; align-items: flex-start; gap: 3px; }
+html[lang="en"] .logo .dp { flex-direction: row; align-items: baseline; gap: 6px; }
+html[lang="en"] .logo .dp + .dp { margin-left: 0; padding-left: 0; }
+html[lang="en"] .logo .dp + .dp::before { display: none; }
+html[lang="en"] .logo .dp small { min-width: 62px; font-size: 11px; }
+html[lang="en"] .logo .dept b { font-size: 14.5px !important; letter-spacing: -.2px; }
+@media (max-width: 420px) {
+  .logo { gap: 8px; }
+  .logo .uni { font-size: 16.5px !important; }
+  .logo .dp small { min-width: 24px; font-size: 10px; }
+  .logo .dept b { font-size: 12.5px !important; }
+  html[lang="en"] .logo .dp small { min-width: 52px; font-size: 9.5px; }
+  html[lang="en"] .logo .dept b { font-size: 12px !important; }
+}
+@media (max-width: 1300px) and (min-width: 901px) { html[lang="en"] .logo .dp small { display: none; } }
+@media (max-width: 1000px) and (min-width: 901px) { html[lang="en"] .logo .dept b { font-size: 13px !important; } html[lang="en"] .menu > li { min-width: 74px; } html[lang="en"] .menu .top { font-size: 14px; padding: 12px 2px; } }
+@media (max-width: 360px) { html[lang="en"] .logo .dp small { display: none; } }
+/* 학과명이 길어진 만큼 상단 여백을 조금씩 줄여 메뉴 칸 폭 확보 (펼침 메뉴의 긴 항목끼리 겹치지 않게) */
+@media (min-width: 1181px) {
+  html:not([lang="en"]) .gnb .bar { gap: 6px; }
+  html:not([lang="en"]) .logo { gap: 11px; }
+  html:not([lang="en"]) .logo .dept b { font-size: 17px !important; }
+  html:not([lang="en"]) .logo .dp + .dp { margin-left: 10px; padding-left: 11px; }
+  html:not([lang="en"]) .gnb.mega .menu > li .drop a { font-size: 15px !important; }
+}
+@media (min-width: 901px) { html:not([lang="en"]) .gnb.mega .menu > li .drop a { font-size: 15px !important; } }
+@media (max-width: 1140px) and (min-width: 901px) { html:not([lang="en"]) .menu > li:not(.m-utl) { width: 116px !important; } html:not([lang="en"]) .gnb .bar { gap: 6px; } html:not([lang="en"]) .logo { gap: 10px; } }
+@media (max-width: 1060px) and (min-width: 901px) { .logo .dp small { display: none; } } @media (max-width: 1000px) and (min-width: 901px) { html:not([lang="en"]) .gnb.mega .menu > li .drop a { font-size: 13.5px !important; letter-spacing: -.3px; } }

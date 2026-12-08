@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한양대학교 기계공학과</title>
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="img/favicon-96.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=376">
+</head>
+<body>
+<div id="header"></div>
+
+<div class="subhero"><div class="wrap">
+  <div class="crumb" id="crumb">홈 › 게시판</div>
+  <h1 id="btitle">게시판</h1>
+</div></div>
+
+<main class="wrap">
+  <article class="post" id="post">
+    <h2 class="post-t" id="pt"></h2>
+    <div class="post-meta" id="pm"></div>
+    <ul class="post-files" id="pf" hidden></ul>
+    <div class="post-body" id="pb"><p class="post-msg">불러오는 중…</p></div>
+  </article>
+  <nav class="post-nav" id="pn"></nav>
+</main>
+
+<div id="footer"></div>
+
+<script src="data.js?v=376"></script>
+<script src="posts.js?v=376"></script>
+<script src="common.js?v=376"></script>
+<script>
+renderHeader('게시판');
+renderFooter();
+// 기존 mech.hanyang.ac.kr 게시판 글(2026-12-08 백업). 본문·첨부는 posts/<id>.json, posts/f/<id>/
+const id = +new URLSearchParams(location.search).get('id');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const KIND = Object.keys(POSTS).find(k => POSTS[k].items.some(x => x[0] === id));
+const CAT = KIND === '취업' ? '취업' : '공지', BNAME = KIND === '취업' ? '취업정보' : '공지사항';
+const listUrl = 'board.html?c=' + encodeURIComponent(CAT) + (KIND && KIND !== '취업' ? '&k=' + encodeURIComponent(KIND) : '');
+document.getElementById('btitle').textContent = BNAME;
+document.getElementById('crumb').textContent = `홈 › 게시판 › ${BNAME}`;
+document.title = LANG === 'en' ? 'Hanyang University Mechanical Engineering' : '한양대학교 기계공학과';
+
+// 이전·다음 글: 같은 게시판의 사이트 순서 기준
+const items = KIND ? POSTS[KIND].items : [], at = items.findIndex(x => x[0] === id);
+const navLink = (x, lab) => x ? `<a href="post.html?id=${x[0]}"><span>${lab}</span><b>${esc(x[1])}</b></a>` : '';
+document.getElementById('pn').innerHTML = `${navLink(items[at - 1], '다음 글')}${navLink(items[at + 1], '이전 글')}<a class="post-list" href="${listUrl}">목록</a>`;
+
+const fail = () => { document.getElementById('pb').innerHTML = '<p class="post-msg">글을 찾을 수 없습니다.</p>'; };
+if (!KIND) fail();
+else fetch(`posts/${id}.json`).then(r => r.ok ? r.json() : Promise.reject()).then(p => {
+  document.getElementById('pt').textContent = p.t;
+  document.getElementById('pm').innerHTML = [KIND !== '취업' ? `<span>${esc(KIND)}</span>` : '', p.a ? `<span>작성자 ${esc(p.a)}</span>` : ''].filter(Boolean).join('');
+  const pf = document.getElementById('pf');
+  if (p.files.length) {
+    pf.hidden = false;
+    pf.innerHTML = p.files.map(([n, u]) => `<li>${u ? `<a href="${esc(u)}" download>${esc(n)}</a>` : `${esc(n)} <em>(파일 없음)</em>`}</li>`).join('');
+  }
+  document.getElementById('pb').innerHTML = p.body || '';   // 백업 시 스크립트·이벤트 속성 제거한 본문
+}).catch(fail);
+</script>
+</body>
+</html>

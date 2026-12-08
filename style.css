@@ -3809,3 +3809,29 @@ html[lang="en"] .logo .dept b { font-size: 14.5px !important; letter-spacing: -.
   html:not([lang="en"]) .logo .dept b { font-size: 14px !important; }
   html:not([lang="en"]) .logo .emb { width: 42px; height: auto; }
 }
+
+/* v376: 게시글 보기(post.html) — 기존 사이트 글을 새 사이트 안에서 */
+.post { border-top: 2px solid var(--primary); margin-top: 8px; }
+.post-t { font-size: 24px; letter-spacing: -.4px; line-height: 1.45; margin: 0; padding: 24px 4px 10px; }
+.post-meta { padding: 0 4px 18px; font-size: 14.5px; color: var(--ink-3); border-bottom: 1px solid var(--line); }
+.post-meta span + span::before { content: ''; display: inline-block; width: 1px; height: 11px; background: var(--line); margin: 0 10px; vertical-align: -1px; }
+.post-files { list-style: none; margin: 0; padding: 12px 4px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.post-files li { padding: 4px 0; }
+.post-files li::before { content: '첨부'; color: var(--ink-3); font-size: 13px; margin-right: 10px; }
+.post-files a { color: var(--primary); word-break: break-all; }
+.post-files a:hover { text-decoration: underline; }
+.post-body { padding: 28px 4px 40px; font-size: 16.5px; line-height: 1.8; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.post-body img { max-width: 100%; height: auto; }
+.post-body table { border-collapse: collapse; max-width: 100%; }
+.post-body td, .post-body th { border: 1px solid var(--line); padding: 4px 8px; }
+.post-body a { color: var(--primary); text-decoration: underline; }
+.post-body p { margin: 0 0 .4em; }
+.post-msg { color: var(--ink-3); padding: 40px 0; text-align: center; }
+.post-nav { margin: 0 0 80px; }
+.post-nav a:not(.post-list) { display: flex; gap: 18px; padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.post-nav a:not(.post-list) span { flex: 0 0 auto; color: var(--ink-3); width: 56px; }
+.post-nav a:not(.post-list) b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-nav a:not(.post-list):hover b { color: var(--primary); }
+.post-list { display: block; width: max-content; margin: 28px auto 0; padding: 11px 36px; border: 1px solid var(--primary); color: var(--primary); border-radius: 6px; font-weight: 600; font-size: 15px; }
+.post-list:hover { background: var(--primary); color: #fff; }
+@media (max-width: 700px) { .post-t { font-size: 20px; } .post-body { font-size: 15.5px; } }

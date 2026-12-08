@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=375">
+<link rel="stylesheet" href="style.css?v=376">
 </head>
 <body>
 <div id="header"></div>
@@ -39,13 +39,13 @@
 
 <div id="footer"></div>
 
-<script src="data.js?v=375"></script>
-<script src="posts.js?v=375"></script>
-<script src="common.js?v=375"></script>
+<script src="data.js?v=376"></script>
+<script src="posts.js?v=376"></script>
+<script src="common.js?v=376"></script>
 <script>
 renderHeader('게시판');
 renderFooter();
-// 현행 mech.hanyang.ac.kr 게시판 글. 제목을 누르면 현행 사이트 원문이 새 창으로 열림.
+// 기존 mech.hanyang.ac.kr 게시판 글. 제목을 누르면 post.html 에서 옮겨온 본문·첨부가 열림.
 // 공지사항 = 학부 + 대학원. 현행 사이트는 작성일을 보여주지 않아, 글마다 제목·본문에 적힌 날짜로 추정한 날짜(posts.js 3번째 값)로 최신순 정렬.
 const BOARDS = { '공지': { name: '공지사항', src: ['학부', '대학원'] }, '취업': { name: '취업정보', src: ['취업'] } };
 const QS = new URLSearchParams(location.search);
@@ -80,7 +80,7 @@ function render() {
   document.getElementById('cnt').textContent = all.length;
   document.getElementById('rows').innerHTML = all.slice((page - 1) * PER, page * PER).map(x => `
     <tr>${KIND ? `<td class="b-kind"><span class="${x.k === '대학원' ? 'g' : 'u'}">${x.k}</span></td>` : ''}<td class="no">${x.no}</td>
-      <td class="title"><a href="${POST_URL(x.path, x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a></td></tr>`).join('')
+      <td class="title"><a href="${POST_URL(x.path, x.id)}">${esc(x.t)}</a></td></tr>`).join('')
     || `<tr><td colspan="${KIND ? 3 : 2}" style="padding:60px;color:var(--ink-3)">검색 결과가 없습니다.</td></tr>`;
   const s = Math.max(1, Math.min(page - 2, pages - 4)), e = Math.min(pages, s + 4);
   let h = page > 1 ? `<a href="#" data-p="${page - 1}">‹</a>` : '';

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=375">
+<link rel="stylesheet" href="style.css?v=376">
 </head>
 <body>
 <div id="header"></div>
@@ -24,8 +24,8 @@
 <main class="wrap pg" id="content"></main>
 <div id="footer"></div>
 
-<script src="data.js?v=375"></script>
-<script src="common.js?v=375"></script>
+<script src="data.js?v=376"></script>
+<script src="common.js?v=376"></script>
 <script>
 // 내용 출처: 현행 mech.hanyang.ac.kr (학과소개 -26-, 인사말 -27, 연혁 -29, 방문안내 -31, 교과과정 -19/-14, 학생회 -23, 장학 -32/-33, 사업단 -13, 리서치프로파일 -30)
 const q = new URLSearchParams(location.search);
@@ -158,7 +158,6 @@ const LABINFO = {
   '양선웅': ['Intelligent Design for Engineering Applications Laboratory', '224','https://idealab.hanyang.ac.kr'],
   '강석경': ['ManuFuture Laboratory', '223', 'https://manufuture.hanyang.ac.kr'],
 };
-const DOC = 'https://mech.hanyang.ac.kr/documents/11097699/0/';
 // ---- 전공 교과목 이수체계 (현행 학과 사이트의 이수체계도 이미지 그대로: 과목 배치 · 학점 · 전공기초/핵심/심화 구분)
 // [학년, 학기, 이미지에 적힌 학기 학점, [[과목, 학점, 구분 b=전공기초 c=전공핵심 a=전공심화], ...]]
 const CMAP = [
@@ -369,9 +368,9 @@ const PAGES = {
     ${LINKS(link('ERICA 장학제도 안내', 'https://www.hanyang.ac.kr/web/www/esc', '장학금별 자격 · 신청 방법'))}`,
 
   '3-0': grTable(),
-  '3-1': `${P('대학원 기계설계공학과 석사 및 박사 학위취득 로드맵입니다.')}${LINKS(link('학위취득 로드맵 (PDF)', DOC + '%ED%95%99%EC%9C%84%EC%B7%A8%EB%93%9D%EB%A1%9C%EB%93%9C%EB%A7%B5_%EA%B8%B0%EC%84%A4_%EA%B5%AD%EB%AC%B8.pdf/76f60324-eae9-de97-0356-4b92d329eb35?t=1698194620302', '대학원 기계설계공학과 석사 및 박사'))}
-    <div class="cl-img gap"><img src="${DOC}%ED%95%99%EC%9C%84%EC%B7%A8%EB%93%9D%EB%A1%9C%EB%93%9C%EB%A7%B5_%EA%B5%AD%EB%AC%B81.png/e0d9ef54-6822-88cb-829c-27e8846f1905?t=1698194635732&download=true" alt="석사 학위취득 로드맵" loading="lazy"></div>
-    <div class="cl-img gap"><img src="${DOC}%ED%95%99%EC%9C%84%EC%B7%A8%EB%93%9D%EB%A1%9C%EB%93%9C%EB%A7%B5_%EA%B5%AD%EB%AC%B82.png/d9e76b90-a673-6ff6-df6f-ca4201e7da97?t=1698194665573&download=true" alt="박사 학위취득 로드맵" loading="lazy"></div>`,
+  '3-1': `${P('대학원 기계설계공학과 석사 및 박사 학위취득 로드맵입니다.')}${LINKS(link('학위취득 로드맵 (PDF)', 'docs/%ED%95%99%EC%9C%84%EC%B7%A8%EB%93%9D%EB%A1%9C%EB%93%9C%EB%A7%B5_%EA%B8%B0%EC%84%A4_%EA%B5%AD%EB%AC%B8.pdf', '대학원 기계설계공학과 석사 및 박사'))}
+    <div class="cl-img gap"><img src="docs/%ED%95%99%EC%9C%84%EC%B7%A8%EB%93%9D%EB%A1%9C%EB%93%9C%EB%A7%B5_%EA%B5%AD%EB%AC%B81.png" alt="석사 학위취득 로드맵" loading="lazy"></div>
+    <div class="cl-img gap"><img src="docs/%ED%95%99%EC%9C%84%EC%B7%A8%EB%93%9D%EB%A1%9C%EB%93%9C%EB%A7%B5_%EA%B5%AD%EB%AC%B82.png" alt="박사 학위취득 로드맵" loading="lazy"></div>`,
   '3-2': `${P('대학원 학적 · 수강 등 학사 업무는 한양대학교 대학원에서 안내합니다.')}${LINKS(link('대학원 학사안내', 'http://www.grad.hanyang.ac.kr/academics/enrollment.php', '한양대학교 대학원'))}`,
   '3-3': `${P('학위논문 심사 절차와 일정은 한양대학교 대학원에서 안내합니다.')}${LINKS(link('논문심사 안내', 'http://www.grad.hanyang.ac.kr/academics/report.php', '한양대학교 대학원'))}`,
   '3-4': `${P('대학원 학기별 일정은 한양대학교 대학원 학사일정에서 확인할 수 있습니다.')}${LINKS(link('대학원 학사일정', 'http://www.grad.hanyang.ac.kr/academics/calendar.php', '한양대학교 대학원'))}`,
@@ -389,10 +388,10 @@ const PAGES = {
     ${LINKS(link('BK21 FOUR 교육연구단 홈페이지', 'http://ericabk.hanyang.ac.kr/ace'))}
     ${H('참여 사업 이력')}${ROWS([['1999', '1단계 BK21 기계분야 사업단 (서울대학교와 공동)'], ['2003', '학연산 클러스터(기계부품) 특성화사업'], ['2006', '2단계 BK21 기계분야 사업단'], ['2014', '수도권대학 특성화 사업 (CK-II)'], ['2016', 'PRIME 사업'], ['2017', '에너지인력양성사업'], ['2020', '4단계 BK21 교육연구단 · 스마트건설기계 인력양성사업']].reverse())}`,
   '4-2': `${P('학과 연구 현황을 정리한 리서치 프로파일입니다. 그림을 누르면 상세 자료(PDF)가 열립니다.')}
-    <a class="cl-img gap" href="${DOC}2025+ERICA+Research+Profiles+-%EA%B8%B0%EA%B3%84%EA%B3%B5%ED%95%99%EA%B3%BC.pdf/fd8da215-dbca-8405-ecdf-7b2836b0630b?t=1770006160132" target="_blank" rel="noopener"><img src="${DOC}%EB%A6%AC%EC%84%9C%EC%B9%98%ED%94%84%EB%A1%9C%ED%8C%8C%EC%9D%BC_%EA%B5%AD%EB%AC%B8.png/8893ed7f-4c09-2997-42a9-24cfb87aa4cf?t=1698215302034&download=true" alt="학과 리서치 프로파일" loading="lazy"></a>
+    <a class="cl-img gap" href="docs/2025%20ERICA%20Research%20Profiles%20-%EA%B8%B0%EA%B3%84%EA%B3%B5%ED%95%99%EA%B3%BC.pdf" target="_blank" rel="noopener"><img src="docs/%EB%A6%AC%EC%84%9C%EC%B9%98%ED%94%84%EB%A1%9C%ED%8C%8C%EC%9D%BC_%EA%B5%AD%EB%AC%B8.png" alt="학과 리서치 프로파일" loading="lazy"></a>
     ${LINKS(
-    link('2025 ERICA Research Profiles (국문)', DOC + '2025+ERICA+Research+Profiles+-%EA%B8%B0%EA%B3%84%EA%B3%B5%ED%95%99%EA%B3%BC.pdf/fd8da215-dbca-8405-ecdf-7b2836b0630b?t=1770006160132', 'PDF'),
-    link('2025 ERICA Research Profiles (English)', DOC + '2025+ERICA+Research+Profiles+-%EA%B8%B0%EA%B3%84%EA%B3%B5%ED%95%99%EA%B3%BC%28%EC%98%81%EB%AC%B8%29.pdf/df07e77b-83ea-d4b7-46d1-7a84a1bfafa9?t=1770945135295', 'PDF'))}`,
+    link('2025 ERICA Research Profiles (국문)', 'docs/2025%20ERICA%20Research%20Profiles%20-%EA%B8%B0%EA%B3%84%EA%B3%B5%ED%95%99%EA%B3%BC.pdf', 'PDF'),
+    link('2025 ERICA Research Profiles (English)', 'docs/2025%20ERICA%20Research%20Profiles%20-%EA%B8%B0%EA%B3%84%EA%B3%B5%ED%95%99%EA%B3%BC%28%EC%98%81%EB%AC%B8%29.pdf', 'PDF'))}`,
   '5-3': empty('학과 행사 사진이 올라오면 이곳에 앨범으로 보입니다.'),
   '5-4': empty('서식과 자료가 올라오면 이곳에서 내려받을 수 있습니다.'),
   '5-5': `<div class="empty"><b>등록된 일정이 없습니다</b><small>학과 행사 일정이 등록되면 이곳에 표시됩니다.</small></div>`,

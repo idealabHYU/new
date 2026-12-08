@@ -68,9 +68,9 @@ function renderHeader(active) {
   document.getElementById('header').innerHTML = `
   <header class="gnb">
     <div class="wrap bar">
-      <a class="logo" href="index.html" aria-label="한양대학교 기계공학과(학부) · 기계설계공학과(대학원) 홈">
+      <a class="logo" href="index.html" aria-label="한양대학교 ERICA 기계공학과(학부) · 기계설계공학과(대학원) 홈">
         <img class="emb" src="img/hanyang-emblem-flat.svg" alt="" width="48" height="49">
-        <b class="uni">한양대학교</b><span class="sep"></span><span class="dept"><span class="dp"><small${LANG === 'en' ? ' data-keep>Undergrad.' : '>학부'}</small><b>기계공학과</b></span><span class="dp"><small${LANG === 'en' ? ' data-keep>Graduate' : '>대학원'}</small><b>기계설계공학과</b></span></span>
+        <b class="uni">한양대학교 ERICA</b><span class="sep"></span><span class="dept"><span class="dp"><small${LANG === 'en' ? ' data-keep>Undergrad.' : '>학부'}</small><b>기계공학과</b></span><span class="dp"><small${LANG === 'en' ? ' data-keep>Graduate' : '>대학원'}</small><b>기계설계공학과</b></span></span>
       </a>
       <ul class="menu"><li class="m-utl">
         <a href="https://ieng.hanyang.ac.kr/home" target="_blank" rel="noopener" data-keep>${LANG === 'en' ? 'Eng. College' : '공학대학'}</a>
@@ -580,3 +580,4 @@ Object.assign(EN, { '소재성형 · 피지컬 AI': 'Materials forming · Physic
 Object.assign(EN, { '핵분열에서 발생하는 에너지로 전기를 만듭니다': 'Generating electricity from the energy of nuclear fission', '한국원자력안전기술원': 'Korea Institute of Nuclear Safety' });
 Object.assign(EN, { '나노 지능형가공 연구실': 'Nano Intelligent Machining Lab' });
 Object.assign(EN, { '전기차·자율주행차 설계 및 구동 시스템 개발': 'Design of EVs, autonomous vehicles and drive systems', '반도체 제조 장비 설계 및 초정밀 공정 제어': 'Semiconductor equipment design and ultra-precision process control', '항공기·발사체·위성 구조 및 추진 시스템 설계': 'Structures and propulsion for aircraft, launch vehicles and satellites', '핵분열 에너지 기반 원자력 발전 시스템': 'Nuclear power systems based on fission energy', '첨단 무기체계 및 방산 장비 설계·개발': 'Design and development of advanced defense systems', '로봇 메커니즘 설계 및 정밀 제어': 'Robot mechanism design and precision control', '의료기기 및 진단 장비 설계·개발': 'Design and development of medical and diagnostic devices', 'AI 기반 기계 설계 및 제조 자율화': 'AI-driven mechanical design and autonomous manufacturing', '한국항공우주산업': 'Korea Aerospace Industries' });
+Object.assign(EN, { '한양대학교 ERICA': 'Hanyang University ERICA' });

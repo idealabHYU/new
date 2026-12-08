@@ -3793,3 +3793,19 @@ html[lang="en"] .logo .dept b { font-size: 14.5px !important; letter-spacing: -.
 @media (min-width: 901px) { html:not([lang="en"]) .gnb.mega .menu > li .drop a { font-size: 15px !important; } }
 @media (max-width: 1140px) and (min-width: 901px) { html:not([lang="en"]) .menu > li:not(.m-utl) { width: 116px !important; } html:not([lang="en"]) .gnb .bar { gap: 6px; } html:not([lang="en"]) .logo { gap: 10px; } }
 @media (max-width: 1060px) and (min-width: 901px) { .logo .dp small { display: none; } } @media (max-width: 1000px) and (min-width: 901px) { html:not([lang="en"]) .gnb.mega .menu > li .drop a { font-size: 13.5px !important; letter-spacing: -.3px; } }
+/* v373 "한양대학교 ERICA"로 길어진 만큼: 넓은 화면은 상단 바를 좌우로 넓히고, 1181~1499px은 학과명을 두 줄로 쌓음 */
+@media (min-width: 1500px) { header.gnb .wrap.bar { max-width: 1520px; } }
+@media (max-width: 1499px) and (min-width: 1181px) {
+  .logo .dept { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .logo .dp { flex-direction: row; align-items: baseline; gap: 5px; }
+  html:not([lang="en"]) .logo .dp + .dp { margin-left: 0; padding-left: 0; }
+  .logo .dp + .dp::before { display: none; }
+  .logo .dp small { min-width: 30px; font-size: 11px; }
+  html:not([lang="en"]) .logo .dept b { font-size: 15px !important; }
+}
+@media (max-width: 420px) { html:not([lang="en"]) .logo .dp small { display: none; } }
+@media (max-width: 1180px) and (min-width: 901px) {
+  html:not([lang="en"]) .logo .uni { font-size: 17px !important; letter-spacing: -.5px; }
+  html:not([lang="en"]) .logo .dept b { font-size: 14px !important; }
+  html:not([lang="en"]) .logo .emb { width: 42px; height: auto; }
+}

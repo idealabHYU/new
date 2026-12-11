@@ -214,7 +214,7 @@ const EN = {
   '교수': 'Professor', '부교수': 'Associate Professor', '조교수': 'Assistant Professor',
   '전산유체역학 · 난류 제어': 'CFD · Turbulence control', '레이저 미세가공 · MEMS': 'Laser micromachining · MEMS',
   '유체기계 설계 · 신재생에너지': 'Fluid machinery · Renewable energy', '기계설계 · 혈류역학': 'Mechanical design · Hemodynamics',
-  '회전기계 동역학 · 로켓 터보펌프': 'Rotordynamics · Rocket turbopumps', '해수담수화 · 가스 정화 공정': 'Desalination · Gas purification',
+  '회전기계 동역학 · 로켓 터보펌프': 'Rotordynamics · Rocket turbopumps', '냉각/제습/건조 · 수처리 · 가스정제': 'Cooling/Dehumidification/Drying · Water treatment · Gas purification', '해수담수화 · 가스 정화 공정': 'Desalination · Gas purification',
   '금속 성형 · 3D 프린팅': 'Metal forming · 3D printing', '나노바이오 기계시스템 · 미세유체': 'Nano-bio systems · Microfluidics',
   '친환경차 · 자율주행 제어': 'Eco-friendly vehicles · Autonomous control', '레이저 나노소재 공정': 'Laser nanomaterial processing',
   '상변화 열전달 · 열관리 시스템': 'Phase-change heat transfer · Thermal systems', '반도체·디스플레이 장비 · 플라즈마': 'Semiconductor equipment · Plasma',
